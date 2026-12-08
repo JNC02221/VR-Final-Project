@@ -52,6 +52,7 @@ shape = SubResource("SphereShape3D_g36yv")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47875464, 0, -1.1116616)
 tracker = &"right_hand"
 script = ExtResource("3_oghdn")
+throw_multiplier = 3.0
 
 [node name="Area3D" type="Area3D" parent="XROrigin3D/Right" unique_id=729338984]
 
@@ -127,12 +128,15 @@ size = Vector3(1.4, 1.4, 0.2)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/Hoop3" unique_id=1314442391]
 shape = SubResource("BoxShape3D_ovfxk")
 
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1122299840]
+transform = Transform3D(0.64298016, 0.5786983, -0.5016824, -0.4562505, 0.8155418, 0.3559874, 0.61515224, 0, 0.7884086, -24.75739, 30.198645, 25.342873)
+
 [connection signal="button_pressed" from="XROrigin3D/Right" to="XROrigin3D/Right" method="_on_button_pressed"]
 [connection signal="button_released" from="XROrigin3D/Right" to="XROrigin3D/Right" method="_on_button_released"]
-[connection signal="body_entered" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_body_entered"]
 [connection signal="body_entered" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_area_entered"]
+[connection signal="body_entered" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_body_entered"]
 [connection signal="body_entered" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_body_entered"]
-[connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_area_exited"]
 [connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_body_exited"]
+[connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_area_exited"]
 [connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_body_exited"]
 [connection signal="body_entered" from="WorldEnvironment/Ball" to="WorldEnvironment/Ball" method="_on_body_entered"]
