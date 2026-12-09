@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://8i3xi6aqkqia"]
+
+[ext_resource type="Texture2D" uid="uid://ctva5l5enalq8" path="res://assets/basketball/textures/DefaultMaterial_Base_Color.jpg" id="1_5vkbi"]
+[ext_resource type="Texture2D" uid="uid://dyf53mfvx6o2q" path="res://assets/basketball/textures/DefaultMaterial_Normal_DirectX.jpg" id="2_rhgy8"]
+[ext_resource type="Texture2D" uid="uid://csobynlqijc2w" path="res://assets/basketball/textures/DefaultMaterial_Roughness.jpg" id="3_xb8q4"]
+
+[resource]
+albedo_texture = ExtResource("1_5vkbi")
+roughness_texture = ExtResource("3_xb8q4")
+normal_enabled = true
+normal_texture = ExtResource("2_rhgy8")

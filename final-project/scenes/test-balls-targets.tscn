@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://c2wlpa7r88c3p"]
+
+[ext_resource type="Script" uid="uid://cwjf6k7t7oxxd" path="res://scenes/test_balls_targets.gd" id="1_3dnam"]
+[ext_resource type="PackedScene" uid="uid://cnwp7ndjr4s8y" path="res://Quest2Controllers/OculusQuest2TouchController_Left.gltf" id="2_0lt7g"]
+[ext_resource type="Script" uid="uid://dyjchk3fnudvf" path="res://grab.gd" id="3_jkb75"]
+[ext_resource type="PackedScene" uid="uid://bc8lh0rihgxvi" path="res://Quest2Controllers/OculusQuest2TouchController_Right.gltf" id="4_wyexa"]
+[ext_resource type="Material" uid="uid://cya074yxc1y5b" path="res://Materal/green.tres" id="5_esa7e"]
+[ext_resource type="PackedScene" uid="uid://dqxj526jsy006" path="res://assets/basketball/source/model.fbx" id="6_0lt7g"]
+[ext_resource type="Script" uid="uid://baxohdj8gdslx" path="res://assets/basketball/source/model.gd" id="7_jkb75"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_2xb6n"]
+radius = 0.2
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_un2ab"]
+radius = 0.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rbcxp"]
+size = Vector3(100, 0.01, 100)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_yyhqv"]
+radius = 0.12
+
+[node name="TestBallsTargets" type="Node3D" unique_id=1728645727]
+script = ExtResource("1_3dnam")
+
+[node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=1450092149]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.64129746, 0)
+current = true
+
+[node name="Left" type="XRController3D" parent="XROrigin3D" unique_id=17063159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.862871, 0, -1.2375048)
+tracker = &"left_hand"
+
+[node name="Area3D" type="Area3D" parent="XROrigin3D/Left" unique_id=1517990360]
+
+[node name="OculusQuest2TouchController_Left" parent="XROrigin3D/Left/Area3D" unique_id=1404691465 instance=ExtResource("2_0lt7g")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/Left/Area3D" unique_id=1887121488]
+shape = SubResource("SphereShape3D_2xb6n")
+
+[node name="Right" type="XRController3D" parent="XROrigin3D" unique_id=236694235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47875464, 0, -1.1116616)
+tracker = &"right_hand"
+script = ExtResource("3_jkb75")
+throw_multiplier = 3.0
+
+[node name="Area3D" type="Area3D" parent="XROrigin3D/Right" unique_id=1804145106]
+
+[node name="OculusQuest2TouchController_Right" parent="XROrigin3D/Right/Area3D" unique_id=2086128160 instance=ExtResource("4_wyexa")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/Right/Area3D" unique_id=621472318]
+shape = SubResource("SphereShape3D_un2ab")
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=1576288845]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=443468827]
+
+[node name="Ground" type="StaticBody3D" parent="WorldEnvironment" unique_id=643901960]
+
+[node name="Floor" type="CSGBox3D" parent="WorldEnvironment/Ground" unique_id=502557715]
+size = Vector3(100, 0.01, 100)
+material = ExtResource("5_esa7e")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/Ground" unique_id=305624024]
+shape = SubResource("BoxShape3D_rbcxp")
+
+[node name="Basketball" type="RigidBody3D" parent="WorldEnvironment" unique_id=1311767527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30410945, 1.5156314)
+mass = 0.6
+
+[node name="model" parent="WorldEnvironment/Basketball" unique_id=156718108 instance=ExtResource("6_0lt7g")]
+transform = Transform3D(0.07, 0, 0, 0, 0.07, 0, 0, 0, 0.07, 0, 0, 0)
+script = ExtResource("7_jkb75")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/Basketball" unique_id=2122897591]
+shape = SubResource("SphereShape3D_yyhqv")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1980846496]
+transform = Transform3D(0.64298016, 0.5786983, -0.5016824, -0.4562505, 0.8155418, 0.3559874, 0.61515224, 0, 0.7884086, -24.75739, 30.198645, 25.342873)
+
+[connection signal="button_pressed" from="XROrigin3D/Right" to="XROrigin3D/Right" method="_on_button_pressed"]
+[connection signal="button_released" from="XROrigin3D/Right" to="XROrigin3D/Right" method="_on_button_released"]
+[connection signal="body_entered" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_body_entered"]
+[connection signal="body_entered" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_area_entered"]
+[connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_body_exited"]
+[connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_area_exited"]
+[connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_body_exited"]
+[connection signal="body_entered" from="WorldEnvironment/Basketball" to="WorldEnvironment/Basketball" method="_on_body_entered"]
+
+[editable path="WorldEnvironment/Basketball/model"]
