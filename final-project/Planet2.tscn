@@ -37,7 +37,7 @@ size = Vector3(1, 1, 0.05)
 
 [node name="Node3D" type="Node3D" unique_id=1890326962]
 script = ExtResource("1_0552r")
-scene_gravity = 2.0
+scene_gravity = 3.71
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=243723545]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.64129746, 0)
@@ -187,6 +187,10 @@ transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -4.9
 pixel_size = 0.01
 text = "Planet 2
 "
+
+[node name="PlanetDressing" type="Node3D" parent="."]
+script = ExtResource("90_dress")
+planet = 1
 
 [connection signal="button_pressed" from="XROrigin3D/Right" to="XROrigin3D/Right" method="_on_button_pressed"]
 [connection signal="button_released" from="XROrigin3D/Right" to="XROrigin3D/Right" method="_on_button_released"]
