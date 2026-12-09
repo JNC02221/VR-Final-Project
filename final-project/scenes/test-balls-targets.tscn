@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bc8lh0rihgxvi" path="res://Quest2Controllers/OculusQuest2TouchController_Right.gltf" id="4_wyexa"]
 [ext_resource type="Material" uid="uid://cya074yxc1y5b" path="res://Materal/green.tres" id="5_esa7e"]
 [ext_resource type="PackedScene" uid="uid://ohdsx7ii6uf6" path="res://assets/basketball-model.glb" id="6_0lt7g"]
+[ext_resource type="PackedScene" uid="uid://ibpq6egb78ac" path="res://assets/baseball-model.glb" id="7_jkb75"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_2xb6n"]
 radius = 0.2
@@ -17,7 +18,7 @@ radius = 0.2
 size = Vector3(100, 0.01, 100)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_yyhqv"]
-radius = 0.12
+radius = 0.037
 
 [node name="TestBallsTargets" type="Node3D" unique_id=1728645727]
 script = ExtResource("1_3dnam")
@@ -56,6 +57,9 @@ shape = SubResource("SphereShape3D_un2ab")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=443468827]
 
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1980846496]
+transform = Transform3D(0.6429801, 0.57869816, -0.5016822, -0.45625043, 0.81554186, 0.35598743, 0.6151522, -1.09997785e-07, 0.7884084, -24.75739, 30.198645, 25.342873)
+
 [node name="Ground" type="StaticBody3D" parent="WorldEnvironment" unique_id=643901960]
 
 [node name="Floor" type="CSGBox3D" parent="WorldEnvironment/Ground" unique_id=502557715]
@@ -75,8 +79,11 @@ shape = SubResource("SphereShape3D_yyhqv")
 [node name="Sketchfab_Scene" parent="WorldEnvironment/basketball" unique_id=1147474369 instance=ExtResource("6_0lt7g")]
 transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 0, 0, 0)
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1980846496]
-transform = Transform3D(0.64298016, 0.5786983, -0.5016824, -0.4562505, 0.8155418, 0.3559874, 0.61515224, 0, 0.7884086, -24.75739, 30.198645, 25.342873)
+[node name="baseball" type="RigidBody3D" parent="WorldEnvironment" unique_id=702729386]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/baseball" unique_id=590183581]
+
+[node name="Sketchfab_Scene" parent="WorldEnvironment/baseball" unique_id=1634059490 instance=ExtResource("7_jkb75")]
 
 [connection signal="button_pressed" from="XROrigin3D/Right" to="XROrigin3D/Right" method="_on_button_pressed"]
 [connection signal="button_released" from="XROrigin3D/Right" to="XROrigin3D/Right" method="_on_button_released"]
