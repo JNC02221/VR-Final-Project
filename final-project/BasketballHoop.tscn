@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cn83thdx8juoq"]
+
+[ext_resource type="PackedScene" uid="uid://cyp41rwc3u4av" path="res://assets/basketball-hoop.glb" id="1_8bamh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fefp1"]
+size = Vector3(1, 1, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6gcih"]
+size = Vector3(0.07, 3.2, 0.07)
+
+[node name="Node3D" type="Node3D" unique_id=95774373]
+
+[node name="Hoop" type="StaticBody3D" parent="." unique_id=814837689]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 6.5916085)
+
+[node name="Backboard" type="CollisionShape3D" parent="Hoop" unique_id=817058546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.760451, 0.43804944)
+shape = SubResource("BoxShape3D_fefp1")
+
+[node name="Pole" type="CollisionShape3D" parent="Hoop" unique_id=260452647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_6gcih")
+
+[node name="Sketchfab_Scene" parent="Hoop" unique_id=1384996090 instance=ExtResource("1_8bamh")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0)
+
+[node name="Marker3D" type="Marker3D" parent="Hoop" unique_id=1012635047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5025156, 0.8026917)
+gizmo_extents = 1.0
+
+[node name="Area3D" type="Area3D" parent="Hoop" unique_id=886048686]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hoop/Area3D" unique_id=180586387]

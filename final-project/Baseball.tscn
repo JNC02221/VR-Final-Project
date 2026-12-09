@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c2ywre36fabah"]
+
+[ext_resource type="PackedScene" uid="uid://ibpq6egb78ac" path="res://assets/baseball-model.glb" id="1_qmdu6"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_2yy42"]
+radius = 0.037
+
+[node name="Node3D" type="Node3D" unique_id=2068404371]
+
+[node name="baseball" type="RigidBody3D" parent="." unique_id=2141390891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31239873, 0.30566952, 1.5060487)
+mass = 0.145
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="baseball" unique_id=1849004641]
+shape = SubResource("SphereShape3D_2yy42")
+
+[node name="Sketchfab_Scene" parent="baseball" unique_id=1850625614 instance=ExtResource("1_qmdu6")]
+transform = Transform3D(0.52, 0, 0, 0, 0.52, 0, 0, 0, 0.52, 0, -0.037777677, 0)

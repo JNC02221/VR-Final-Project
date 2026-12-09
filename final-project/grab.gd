@@ -9,6 +9,7 @@ extends XRController3D
 
 var held_body: RigidBody3D = null
 var candidate_body: RigidBody3D = null
+var static_candidate_body: StaticBody3D = null
 
 var last_pos: Vector3
 var velocity_history: Array[Vector3] = []
@@ -56,13 +57,18 @@ func _get_throw_velocity() -> Vector3:
 func _on_body_entered(body):
 	if body is RigidBody3D:
 		candidate_body = body
+	if body is StaticBody3D:
+		print("static")
+		static_candidate_body = body
 
 func _on_body_exited(body):
 	if body == candidate_body:
 		candidate_body = null
+	if body == static_candidate_body:
+		static_candidate_body = null
 
 func _on_button_pressed(button_name: String):
-	if button_name == "ax_button":
+	if button_name == "trigger":
 		#print("return")
 		ball.global_position = global_position
 		ball.linear_velocity = Vector3.ZERO
@@ -74,11 +80,19 @@ func _on_button_pressed(button_name: String):
 		held_body.linear_velocity = Vector3.ZERO
 		held_body.angular_velocity = Vector3.ZERO
 		
-	if button_name == "trigger" and candidate_body:
-		if candidate_body.name == "Scene2_Button":
-			get_tree().change_scene_to_file("res://Planet2.tscn")
-		if candidate_body.name == "Scene1_Button":
-			get_tree().change_scene_to_file("res://Final_Project.tscn")
+	if button_name == "ax_button":
+		print("A pressed, touching: ", static_candidate_body)
+		if static_candidate_body:
+			var path := ""
+			if static_candidate_body.name == "Scene2_Button":
+				path = "res://Planet2.tscn"
+			elif static_candidate_body.name == "Scene1_Button":
+				path = "res://Final_Project.tscn"
+
+			print("Name: ", static_candidate_body.name, " Path: ", path)
+			if path != "":
+				var err := get_tree().change_scene_to_file(path)
+				print("Result: ", error_string(err))
 
 
 

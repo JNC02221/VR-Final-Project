@@ -136,12 +136,12 @@ size = Vector3(1.4, 1.4, 0.2)
 shape = SubResource("BoxShape3D_ovfxk")
 
 [node name="Selection Table" type="StaticBody3D" parent="WorldEnvironment" unique_id=656920268]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.1040387, 1.5362651, 0)
-collision_layer = 2
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.5528357, 1.5362651, -2.1109214)
+collision_layer = 4
+collision_mask = 4
 
 [node name="Scene2_Button" type="StaticBody3D" parent="WorldEnvironment/Selection Table" unique_id=746756636]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24707955, 0.25867176, 0)
-collision_layer = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/Selection Table/Scene2_Button" unique_id=1442541185]
 shape = SubResource("BoxShape3D_oghdn")
@@ -150,14 +150,13 @@ shape = SubResource("BoxShape3D_oghdn")
 size = Vector3(0.3, 0.3, 0.08)
 material = ExtResource("7_ovfxk")
 
-[node name="Scene1_Button2" type="StaticBody3D" parent="WorldEnvironment/Selection Table" unique_id=1719676803]
+[node name="Scene1_Button" type="StaticBody3D" parent="WorldEnvironment/Selection Table" unique_id=1719676803]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24572939, 0.25867176, 0)
-collision_layer = 2
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/Selection Table/Scene1_Button2" unique_id=1010230269]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/Selection Table/Scene1_Button" unique_id=1010230269]
 shape = SubResource("BoxShape3D_oghdn")
 
-[node name="Button2" type="CSGBox3D" parent="WorldEnvironment/Selection Table/Scene1_Button2" unique_id=2087858359]
+[node name="Button2" type="CSGBox3D" parent="WorldEnvironment/Selection Table/Scene1_Button" unique_id=2087858359]
 size = Vector3(0.3, 0.3, 0.08)
 material = ExtResource("7_ovfxk")
 
@@ -191,10 +190,10 @@ text = "Planet 2
 
 [connection signal="button_pressed" from="XROrigin3D/Right" to="XROrigin3D/Right" method="_on_button_pressed"]
 [connection signal="button_released" from="XROrigin3D/Right" to="XROrigin3D/Right" method="_on_button_released"]
-[connection signal="body_entered" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_body_entered"]
 [connection signal="body_entered" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_area_entered"]
+[connection signal="body_entered" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_body_entered"]
 [connection signal="body_entered" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_body_entered"]
-[connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_area_exited"]
 [connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_body_exited"]
+[connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_area_exited"]
 [connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_body_exited"]
 [connection signal="body_entered" from="WorldEnvironment/Ball" to="WorldEnvironment/Ball" method="_on_body_entered"]
