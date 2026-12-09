@@ -74,6 +74,11 @@ func _on_button_pressed(button_name: String):
 		held_body.linear_velocity = Vector3.ZERO
 		held_body.angular_velocity = Vector3.ZERO
 		
+	if button_name == "trigger" and candidate_body:
+		if candidate_body.name == "Scene2_Button":
+			get_tree().change_scene_to_file("res://Planet2.tscn")
+		if candidate_body.name == "Scene1_Button":
+			get_tree().change_scene_to_file("res://Final_Project.tscn")
 
 
 
