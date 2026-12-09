@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://ibpq6egb78ac" path="res://assets/baseball-model.glb" id="7_jkb75"]
 [ext_resource type="Script" uid="uid://h3rxjy1be8qb" path="res://scripts/target.gd" id="8_esa7e"]
 [ext_resource type="PackedScene" uid="uid://b2xuuxlm5687r" path="res://assets/target.glb" id="8_wyexa"]
+[ext_resource type="PackedScene" uid="uid://cyp41rwc3u4av" path="res://assets/basketball-hoop.glb" id="10_dmpqm"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_2xb6n"]
 radius = 0.2
@@ -32,6 +33,12 @@ radius = 0.35
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_esa7e"]
 height = 0.06
 radius = 0.36
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dmpqm"]
+size = Vector3(1, 1, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2xb6n"]
+size = Vector3(0.07, 3.2, 0.07)
 
 [node name="TestBallsTargets" type="Node3D" unique_id=1728645727]
 script = ExtResource("1_3dnam")
@@ -119,6 +126,27 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.80466485, 0)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/Target/HitArea" unique_id=823454615]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.006948948)
 shape = SubResource("CylinderShape3D_esa7e")
+
+[node name="Hoop" type="StaticBody3D" parent="WorldEnvironment" unique_id=2018074507]
+
+[node name="Backboard" type="CollisionShape3D" parent="WorldEnvironment/Hoop" unique_id=26449777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.760451, 0.43804944)
+shape = SubResource("BoxShape3D_dmpqm")
+
+[node name="Pole" type="CollisionShape3D" parent="WorldEnvironment/Hoop" unique_id=301209550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_2xb6n")
+
+[node name="Sketchfab_Scene" parent="WorldEnvironment/Hoop" unique_id=850961744 instance=ExtResource("10_dmpqm")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0)
+
+[node name="Marker3D" type="Marker3D" parent="WorldEnvironment/Hoop" unique_id=1348838640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5025156, 0.8026917)
+gizmo_extents = 1.0
+
+[node name="Area3D" type="Area3D" parent="WorldEnvironment/Hoop" unique_id=1059113927]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/Hoop/Area3D" unique_id=1031683804]
 
 [connection signal="button_pressed" from="XROrigin3D/Right" to="XROrigin3D/Right" method="_on_button_pressed"]
 [connection signal="button_released" from="XROrigin3D/Right" to="XROrigin3D/Right" method="_on_button_released"]
