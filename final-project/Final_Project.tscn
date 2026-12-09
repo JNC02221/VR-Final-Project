@@ -6,6 +6,7 @@
 [ext_resource type="Material" uid="uid://cya074yxc1y5b" path="res://Materal/green.tres" id="3_3hovh"]
 [ext_resource type="Script" uid="uid://dyjchk3fnudvf" path="res://grab.gd" id="3_5mjck"]
 [ext_resource type="Script" uid="uid://0klxm6htiac8" path="res://point.gd" id="6_ntq0u"]
+[ext_resource type="Script" path="res://scripts/planet_dressing.gd" id="90_dress"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g36yv"]
 radius = 0.2
@@ -124,6 +125,10 @@ size = Vector3(1.4, 1.4, 0.2)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/Hoop3" unique_id=825926973]
 shape = SubResource("BoxShape3D_8vppi")
+
+[node name="PlanetDressing" type="Node3D" parent="."]
+script = ExtResource("90_dress")
+planet = 0
 
 [connection signal="button_pressed" from="XROrigin3D/Right" to="XROrigin3D/Right" method="_on_button_pressed"]
 [connection signal="button_released" from="XROrigin3D/Right" to="XROrigin3D/Right" method="_on_button_released"]

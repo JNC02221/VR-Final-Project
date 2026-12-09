@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bc8lh0rihgxvi" path="res://Quest2Controllers/OculusQuest2TouchController_Right.gltf" id="4_tdtpb"]
 [ext_resource type="Material" uid="uid://cya074yxc1y5b" path="res://Materal/green.tres" id="5_dyyhj"]
 [ext_resource type="Script" uid="uid://0klxm6htiac8" path="res://point.gd" id="6_dnsuj"]
+[ext_resource type="Script" path="res://scripts/planet_dressing.gd" id="90_dress"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g36yv"]
 radius = 0.2
@@ -30,7 +31,7 @@ size = Vector3(1.4, 1.4, 0.2)
 
 [node name="Node3D" type="Node3D" unique_id=1890326962]
 script = ExtResource("1_0552r")
-scene_gravity = 2.0
+scene_gravity = 3.71
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=243723545]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.64129746, 0)
@@ -130,6 +131,10 @@ shape = SubResource("BoxShape3D_ovfxk")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1122299840]
 transform = Transform3D(0.64298016, 0.5786983, -0.5016824, -0.4562505, 0.8155418, 0.3559874, 0.61515224, 0, 0.7884086, -24.75739, 30.198645, 25.342873)
+
+[node name="PlanetDressing" type="Node3D" parent="."]
+script = ExtResource("90_dress")
+planet = 1
 
 [connection signal="button_pressed" from="XROrigin3D/Right" to="XROrigin3D/Right" method="_on_button_pressed"]
 [connection signal="button_released" from="XROrigin3D/Right" to="XROrigin3D/Right" method="_on_button_released"]
