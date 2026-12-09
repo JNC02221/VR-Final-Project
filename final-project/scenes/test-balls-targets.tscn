@@ -5,8 +5,7 @@
 [ext_resource type="Script" uid="uid://dyjchk3fnudvf" path="res://grab.gd" id="3_jkb75"]
 [ext_resource type="PackedScene" uid="uid://bc8lh0rihgxvi" path="res://Quest2Controllers/OculusQuest2TouchController_Right.gltf" id="4_wyexa"]
 [ext_resource type="Material" uid="uid://cya074yxc1y5b" path="res://Materal/green.tres" id="5_esa7e"]
-[ext_resource type="PackedScene" uid="uid://dqxj526jsy006" path="res://assets/basketball/source/model.fbx" id="6_0lt7g"]
-[ext_resource type="Script" uid="uid://baxohdj8gdslx" path="res://assets/basketball/source/model.gd" id="7_jkb75"]
+[ext_resource type="PackedScene" uid="uid://ohdsx7ii6uf6" path="res://assets/basketball-model.glb" id="6_0lt7g"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_2xb6n"]
 radius = 0.2
@@ -66,16 +65,15 @@ material = ExtResource("5_esa7e")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/Ground" unique_id=305624024]
 shape = SubResource("BoxShape3D_rbcxp")
 
-[node name="Basketball" type="RigidBody3D" parent="WorldEnvironment" unique_id=1311767527]
+[node name="basketball" type="RigidBody3D" parent="WorldEnvironment" unique_id=1311767527]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30410945, 1.5156314)
 mass = 0.6
 
-[node name="model" parent="WorldEnvironment/Basketball" unique_id=156718108 instance=ExtResource("6_0lt7g")]
-transform = Transform3D(0.07, 0, 0, 0, 0.07, 0, 0, 0, 0.07, 0, 0, 0)
-script = ExtResource("7_jkb75")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/Basketball" unique_id=2122897591]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/basketball" unique_id=2122897591]
 shape = SubResource("SphereShape3D_yyhqv")
+
+[node name="Sketchfab_Scene" parent="WorldEnvironment/basketball" unique_id=1147474369 instance=ExtResource("6_0lt7g")]
+transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 0, 0, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1980846496]
 transform = Transform3D(0.64298016, 0.5786983, -0.5016824, -0.4562505, 0.8155418, 0.3559874, 0.61515224, 0, 0.7884086, -24.75739, 30.198645, 25.342873)
@@ -88,6 +86,4 @@ transform = Transform3D(0.64298016, 0.5786983, -0.5016824, -0.4562505, 0.8155418
 [connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_body_exited"]
 [connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_area_exited"]
 [connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_body_exited"]
-[connection signal="body_entered" from="WorldEnvironment/Basketball" to="WorldEnvironment/Basketball" method="_on_body_entered"]
-
-[editable path="WorldEnvironment/Basketball/model"]
+[connection signal="body_entered" from="WorldEnvironment/basketball" to="WorldEnvironment/basketball" method="_on_body_entered"]
