@@ -11,8 +11,8 @@ config_version=5
 [application]
 
 config/name="Final Project"
-run/main_scene="res://scenes/PlanetSelect.tscn"
-config/features=PackedStringArray("4.6", "Mobile")
+run/main_scene="uid://dw6ju8wouhelo"
+config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
 [display]

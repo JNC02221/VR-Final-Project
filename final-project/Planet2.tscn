@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bc8lh0rihgxvi" path="res://Quest2Controllers/OculusQuest2TouchController_Right.gltf" id="4_tdtpb"]
 [ext_resource type="Material" uid="uid://cya074yxc1y5b" path="res://Materal/green.tres" id="5_dyyhj"]
 [ext_resource type="Script" uid="uid://0klxm6htiac8" path="res://point.gd" id="6_dnsuj"]
-[ext_resource type="Script" path="res://scripts/planet_dressing.gd" id="90_dress"]
+[ext_resource type="Material" uid="uid://cxbk0o17eq1yi" path="res://Materal/Black.tres" id="7_ovfxk"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g36yv"]
 radius = 0.2
@@ -28,6 +28,12 @@ size = Vector3(1.4, 1.4, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ovfxk"]
 size = Vector3(1.4, 1.4, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oghdn"]
+size = Vector3(0.3, 0.3, 0.08)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tdtpb"]
+size = Vector3(1, 1, 0.05)
 
 [node name="Node3D" type="Node3D" unique_id=1890326962]
 script = ExtResource("1_0552r")
@@ -129,8 +135,58 @@ size = Vector3(1.4, 1.4, 0.2)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/Hoop3" unique_id=1314442391]
 shape = SubResource("BoxShape3D_ovfxk")
 
+[node name="Selection Table" type="StaticBody3D" parent="WorldEnvironment" unique_id=656920268]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.5528357, 1.5362651, -2.1109214)
+collision_layer = 4
+collision_mask = 4
+
+[node name="Scene2_Button" type="StaticBody3D" parent="WorldEnvironment/Selection Table" unique_id=746756636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24707955, 0.25867176, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/Selection Table/Scene2_Button" unique_id=1442541185]
+shape = SubResource("BoxShape3D_oghdn")
+
+[node name="Button2" type="CSGBox3D" parent="WorldEnvironment/Selection Table/Scene2_Button" unique_id=1404545680]
+size = Vector3(0.3, 0.3, 0.08)
+material = ExtResource("7_ovfxk")
+
+[node name="Scene1_Button" type="StaticBody3D" parent="WorldEnvironment/Selection Table" unique_id=1719676803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24572939, 0.25867176, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/Selection Table/Scene1_Button" unique_id=1010230269]
+shape = SubResource("BoxShape3D_oghdn")
+
+[node name="Button2" type="CSGBox3D" parent="WorldEnvironment/Selection Table/Scene1_Button" unique_id=2087858359]
+size = Vector3(0.3, 0.3, 0.08)
+material = ExtResource("7_ovfxk")
+
+[node name="Outer" type="CSGBox3D" parent="WorldEnvironment/Selection Table" unique_id=890519243]
+size = Vector3(1, 1, 0.05)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/Selection Table" unique_id=1236779466]
+shape = SubResource("BoxShape3D_tdtpb")
+
+[node name="Planet1" type="Label3D" parent="WorldEnvironment/Selection Table" unique_id=1607800014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24244994, 0, 0.136482)
+pixel_size = 0.003
+text = "Scene 1
+"
+
+[node name="Planet2" type="Label3D" parent="WorldEnvironment/Selection Table" unique_id=80598524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22053713, 0, 0.136482)
+pixel_size = 0.003
+text = "Scene 2
+
+"
+
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1122299840]
-transform = Transform3D(0.64298016, 0.5786983, -0.5016824, -0.4562505, 0.8155418, 0.3559874, 0.61515224, 0, 0.7884086, -24.75739, 30.198645, 25.342873)
+transform = Transform3D(0.6429801, 0.57869816, -0.5016822, -0.45625043, 0.81554186, 0.35598743, 0.6151522, -1.09997785e-07, 0.7884084, -24.75739, 30.198645, 25.342873)
+
+[node name="Title" type="Label3D" parent="WorldEnvironment" unique_id=199274673]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -4.9909267, 3.5468762, -4.270067)
+pixel_size = 0.01
+text = "Planet 2
+"
 
 [node name="PlanetDressing" type="Node3D" parent="."]
 script = ExtResource("90_dress")

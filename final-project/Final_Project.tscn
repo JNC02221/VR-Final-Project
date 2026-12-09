@@ -6,7 +6,7 @@
 [ext_resource type="Material" uid="uid://cya074yxc1y5b" path="res://Materal/green.tres" id="3_3hovh"]
 [ext_resource type="Script" uid="uid://dyjchk3fnudvf" path="res://grab.gd" id="3_5mjck"]
 [ext_resource type="Script" uid="uid://0klxm6htiac8" path="res://point.gd" id="6_ntq0u"]
-[ext_resource type="Script" path="res://scripts/planet_dressing.gd" id="90_dress"]
+[ext_resource type="Material" uid="uid://cxbk0o17eq1yi" path="res://Materal/Black.tres" id="7_8vppi"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g36yv"]
 radius = 0.2
@@ -21,13 +21,19 @@ size = Vector3(100, 0.01, 100)
 radius = 0.3
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_htlxk"]
-size = Vector3(0.7, 0.7, 0.2)
+size = Vector3(1, 1, 0.05)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ntq0u"]
 size = Vector3(1.4, 1.4, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8vppi"]
 size = Vector3(1.4, 1.4, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4bmgw"]
+size = Vector3(0.3, 0.3, 0.08)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_os77d"]
+size = Vector3(1, 1, 0.05)
 
 [node name="Node3D" type="Node3D" unique_id=1890326962]
 script = ExtResource("1_v780r")
@@ -126,9 +132,60 @@ size = Vector3(1.4, 1.4, 0.2)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/Hoop3" unique_id=825926973]
 shape = SubResource("BoxShape3D_8vppi")
 
-[node name="PlanetDressing" type="Node3D" parent="."]
-script = ExtResource("90_dress")
-planet = 0
+[node name="Selection Table" type="StaticBody3D" parent="WorldEnvironment" unique_id=1399406606]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.57261515, 1.5362651, 0)
+collision_layer = 2
+
+[node name="Scene2_Button" type="StaticBody3D" parent="WorldEnvironment/Selection Table" unique_id=1624751472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24707955, 0.25867176, 0)
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/Selection Table/Scene2_Button" unique_id=147523050]
+shape = SubResource("BoxShape3D_4bmgw")
+
+[node name="Button2" type="CSGBox3D" parent="WorldEnvironment/Selection Table/Scene2_Button" unique_id=1151623721]
+size = Vector3(0.3, 0.3, 0.08)
+material = ExtResource("7_8vppi")
+
+[node name="Scene1_Button2" type="StaticBody3D" parent="WorldEnvironment/Selection Table" unique_id=199190416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24572939, 0.25867176, 0)
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/Selection Table/Scene1_Button2" unique_id=424273888]
+shape = SubResource("BoxShape3D_4bmgw")
+
+[node name="Button2" type="CSGBox3D" parent="WorldEnvironment/Selection Table/Scene1_Button2" unique_id=1159082392]
+size = Vector3(0.3, 0.3, 0.08)
+material = ExtResource("7_8vppi")
+
+[node name="Outer" type="CSGBox3D" parent="WorldEnvironment/Selection Table" unique_id=598793371]
+size = Vector3(1, 1, 0.05)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/Selection Table" unique_id=1415247488]
+shape = SubResource("BoxShape3D_os77d")
+
+[node name="Planet1" type="Label3D" parent="WorldEnvironment/Selection Table" unique_id=394707923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24244994, 0, 0.136482)
+pixel_size = 0.003
+text = "Scene 1
+"
+
+[node name="Planet2" type="Label3D" parent="WorldEnvironment/Selection Table" unique_id=2044594106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22053713, 0, 0.136482)
+pixel_size = 0.003
+text = "Scene 2
+
+"
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1039456631]
+transform = Transform3D(0.6429801, 0.57869816, -0.5016823, -0.45625043, 0.81554186, 0.35598746, 0.6151522, -1.2337217e-07, 0.78840846, -24.75739, 30.198645, 25.342873)
+
+[node name="Title" type="Label3D" parent="WorldEnvironment" unique_id=2047030610]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -4.9909267, 3.5468762, -4.270067)
+pixel_size = 0.01
+text = "Planet 1
+
+"
 
 [connection signal="button_pressed" from="XROrigin3D/Right" to="XROrigin3D/Right" method="_on_button_pressed"]
 [connection signal="button_released" from="XROrigin3D/Right" to="XROrigin3D/Right" method="_on_button_released"]
