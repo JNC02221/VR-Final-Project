@@ -2,7 +2,11 @@ extends Node3D
 # Planet menu. Two planets float in front of you. Point the right controller at
 # one and pull the trigger to go there.
 
-const SCENES = ["res://Final_Project.tscn", "res://Planet2.tscn"]
+const SCENES = [
+    "res://Final_Project.tscn",
+    "res://Planet2.tscn",
+    "res://scenes/test-balls-targets.tscn",
+]
 const RADIUS := 0.42
 const DISTANCE := -2.8
 const HEIGHT := 1.55
@@ -27,8 +31,9 @@ func _ready():
     _make_space()
     _make_text("CHOOSE A PLANET", 96, Vector3(0, 2.45, DISTANCE), Color(1, 1, 1))
     _make_text("point with the right hand, pull the trigger", 44, Vector3(0, 0.62, DISTANCE), Color(0.70, 0.74, 0.82))
-    _make_planet(-0.95, "EARTH", "9.8 - normal shots", Color(0.21, 0.47, 0.72), Color(0.24, 0.55, 0.26))
-    _make_planet(0.95, "MARS", "3.71 - the ball floats", Color(0.76, 0.35, 0.20), Color(0.55, 0.24, 0.14))
+    _make_planet(-1.35, "EARTH", "9.8 - normal shots", Color(0.21, 0.47, 0.72), Color(0.24, 0.55, 0.26))
+    _make_planet(0.0, "MARS", "3.71 - the ball floats", Color(0.76, 0.35, 0.20), Color(0.55, 0.24, 0.14))
+    _make_planet(1.35, "TEST COURT", "balls and targets", Color(0.42, 0.46, 0.42), Color(0.28, 0.32, 0.29))
     _make_pointer()
 
     var right = get_node_or_null("XROrigin3D/Right")
