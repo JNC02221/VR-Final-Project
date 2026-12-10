@@ -37,16 +37,19 @@ func _physics_process(delta):
 	
 	if !flag:
 		if ball.global_position.x > global_position.x + return_dist or ball.global_position.z > global_position.z + return_dist:
-			spot = global_position
-			spot.x = 1
-			ball.global_position = spot
 			ball.linear_velocity = Vector3.ZERO
+			velocity_history.clear()
+			spot = global_position
+			spot.x = .5
+			ball.global_position = Vector3(-0.164,1,0.267)
 			
 		if ball.global_position.x < global_position.x - return_dist or ball.global_position.z < global_position.z - return_dist:
-			spot = global_position
-			spot.x = 1
-			ball.global_position = spot
 			ball.linear_velocity = Vector3.ZERO
+			velocity_history.clear()
+			spot = global_position
+			spot.x = .5
+			ball.global_position = Vector3(-0.164,1,0.267)
+			
 	
 	if flag:
 		var distance := global_position.distance_to(ball.global_position)
@@ -78,10 +81,10 @@ func _on_body_exited(body):
 func _on_button_pressed(button_name: String):
 	if button_name == "by_button":
 		#print("return")
-		ball.global_position = global_position
+		ball.global_position = Vector3(-0.164,1,0.267)
 		ball.linear_velocity = Vector3.ZERO
 	
-	if button_name == "grip_click" and candidate_body:
+	if button_name == "trigger_click" and candidate_body:
 		held_body = candidate_body
 		held_body.freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
 		held_body.freeze = true
@@ -114,7 +117,7 @@ func _on_button_pressed(button_name: String):
 
 
 func _on_button_released(button_name: String):
-	if button_name == "grip_click" and held_body:
+	if button_name == "trigger_click" and held_body:
 		var ball1 := held_body
 		held_body = null
 

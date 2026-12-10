@@ -24,10 +24,10 @@ func _ready():
 func _on_zone_entered(body: Node3D, points: int):
 	if not body is RigidBody3D or not can_score:
 		return
-	spot = global_position
-	spot.x = 1
-	body.global_position = spot
 	body.linear_velocity = Vector3.ZERO
+	spot = global_position
+	spot.x = .1
+	body.global_position = Vector3(-0.164,1,0.267)
 	print(body.global_position)
 	score += points
 	print("Score: ", score)

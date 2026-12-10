@@ -107,7 +107,7 @@ material = ExtResource("4_k36h6")
 shape = SubResource("BoxShape3D_81qvs")
 
 [node name="Ball" type="RigidBody3D" parent="WorldEnvironment" unique_id=227902364]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9748814, 2.4344354, 0.12889129)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03991705, 2.4344354, -0.2605042)
 
 [node name="Shape" type="CSGSphere3D" parent="WorldEnvironment/Ball" unique_id=2124559988]
 radius = 0.1
@@ -268,7 +268,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36228156, 0)
 shape = SubResource("SphereShape3D_faxpk")
 
 [node name="Holder" type="StaticBody3D" parent="WorldEnvironment" unique_id=2130327093]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.164, 0.6, 0.267)
 
 [node name="Bottom" type="CSGBox3D" parent="WorldEnvironment/Holder" unique_id=303208527]
 size = Vector3(0.8, 0.1, 0.8)
