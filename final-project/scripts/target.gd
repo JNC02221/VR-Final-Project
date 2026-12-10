@@ -3,7 +3,7 @@ extends StaticBody3D
 signal target_hit
 
 @onready var hit_area: Area3D = $HitArea
-@onready var model: Node3D = $model
+@onready var model: Node3D = $Sketchfab_Scene/Sketchfab_model
 @onready var normal_scale: Vector3 = model.scale
 
 var recently_hit := false
