@@ -3,6 +3,7 @@ extends XRController3D
 @export var throw_multiplier: float = 5
 @export var velocity_samples: int = 6
 @export var flag: bool = false
+@export var return_dist: int = 30
 
 @onready var grab_area: Area3D = $Area3D
 @onready var ball: RigidBody3D = $"../../WorldEnvironment/Ball"
@@ -15,6 +16,7 @@ var spawned_scene: Node = null
 var last_pos: Vector3
 var velocity_history: Array[Vector3] = []
 var v: Vector3
+var spot: Vector3
 
 
 func _ready():
@@ -34,12 +36,16 @@ func _physics_process(delta):
 		held_body.global_position = grab_area.global_position
 	
 	if !flag:
-		if ball.global_position.x > global_position.x + 15 or ball.global_position.z > global_position.z + 15:
-			ball.global_position = global_position
+		if ball.global_position.x > global_position.x + return_dist or ball.global_position.z > global_position.z + return_dist:
+			spot = global_position
+			spot.x = 1
+			ball.global_position = spot
 			ball.linear_velocity = Vector3.ZERO
 			
-		if ball.global_position.x < global_position.x - 15 or ball.global_position.z < global_position.z - 15:
-			ball.global_position = global_position
+		if ball.global_position.x < global_position.x - return_dist or ball.global_position.z < global_position.z - return_dist:
+			spot = global_position
+			spot.x = 1
+			ball.global_position = spot
 			ball.linear_velocity = Vector3.ZERO
 	
 	if flag:

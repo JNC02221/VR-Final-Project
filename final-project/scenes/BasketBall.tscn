@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://cw8prtbtiq40s"]
 
+[ext_resource type="Script" uid="uid://dyjchk3fnudvf" path="res://grab.gd" id="1_t4mc3"]
 [ext_resource type="PackedScene" uid="uid://ohdsx7ii6uf6" path="res://assets/basketball-model.glb" id="1_ypqxg"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_13jfb"]
 radius = 0.037
 
 [node name="Node3D" type="Node3D" unique_id=1601578738]
+script = ExtResource("1_t4mc3")
 
 [node name="basketball" type="RigidBody3D" parent="." unique_id=1976083559]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30410945, 1.5156314)
@@ -17,4 +19,4 @@ shape = SubResource("SphereShape3D_13jfb")
 [node name="Sketchfab_Scene" parent="basketball" unique_id=81118796 instance=ExtResource("1_ypqxg")]
 transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 0, 0, 0)
 
-[connection signal="body_entered" from="basketball" to="basketball" method="_on_body_entered"]
+[connection signal="body_entered" from="basketball" to="." method="_on_body_entered"]

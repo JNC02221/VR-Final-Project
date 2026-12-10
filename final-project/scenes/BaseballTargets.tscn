@@ -19,7 +19,7 @@ radius = 0.037
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.2001678)
 
 [node name="Target" type="StaticBody3D" parent="." unique_id=1019013594]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.1609683)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.7808404)
 script = ExtResource("1_eqxxl")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Target" unique_id=276584720]
@@ -37,7 +37,7 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0
 shape = SubResource("CylinderShape3D_r6rij")
 
 [node name="Target2" type="StaticBody3D" parent="." unique_id=1311288072]
-transform = Transform3D(0.49497473, 0, 0.49497473, 0, 0.7, 0, -0.49497473, 0, 0.49497473, 3.791, 0, 3.926)
+transform = Transform3D(0.49497473, 0, 0.49497473, 0, 0.7, 0, -0.49497473, 0, 0.49497473, 8.631369, 0, 9.428184)
 script = ExtResource("1_eqxxl")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Target2" unique_id=2125435053]
@@ -55,7 +55,7 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0
 shape = SubResource("CylinderShape3D_r6rij")
 
 [node name="Target3" type="StaticBody3D" parent="." unique_id=2040755454]
-transform = Transform3D(1.4142135, 0, -1.4142135, 0, 2, 0, 1.4142135, 0, 1.4142135, -5.175431, 0, 5.9796286)
+transform = Transform3D(1.4142134, 0, -1.4142134, 0, 2, 0, 1.4142134, 0, 1.4142134, -10.087324, 0, 15.796182)
 script = ExtResource("1_eqxxl")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Target3" unique_id=2147395083]

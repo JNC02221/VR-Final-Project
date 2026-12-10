@@ -7,9 +7,11 @@ signal scored(total_score: int)
 # Area3D name : points
 const ZONES := {"Hoop": 2, "Hit": 1, "Hit2": 4, "Hit3": 3}
 
-var score: int = 0
+static var score: int = 0
 var can_score: bool = true
 var label: Label3D
+var spot: Vector3
+
 
 func _ready():
 	label = get_tree().root.find_child("Points", true, false)
@@ -22,7 +24,11 @@ func _ready():
 func _on_zone_entered(body: Node3D, points: int):
 	if not body is RigidBody3D or not can_score:
 		return
-
+	spot = global_position
+	spot.x = 1
+	body.global_position = spot
+	body.linear_velocity = Vector3.ZERO
+	print(body.global_position)
 	score += points
 	print("Score: ", score)
 	if label:
