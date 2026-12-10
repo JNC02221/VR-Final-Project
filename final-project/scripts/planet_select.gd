@@ -3,8 +3,8 @@ extends Node3D
 # one and pull the trigger to go there.
 
 const SCENES = [
-	"res://scenes/Testing.tscn",
-	"res://Planet2.tscn",
+	"res://scenes/Earth.tscn",
+	"res://scenes/Mars.tscn",
 	"res://scenes/test-balls-targets.tscn",
 ]
 const RADIUS := 0.42
@@ -176,7 +176,7 @@ func _process(delta):
 
 
 func _on_button(button):
-	if loading or button != "grip_click" or hovered < 0:
+	if loading or button != "ax_button" or hovered < 0:
 		return
 	loading = true
 	get_tree().change_scene_to_file(SCENES[hovered])

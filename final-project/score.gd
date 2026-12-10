@@ -1,0 +1,34 @@
+extends Node3D
+
+signal scored(total_score: int)
+
+@export var score_cooldown: float = 0.5
+
+# Area3D name : points
+const ZONES := {"Hoop": 2, "Hit": 1, "Hit2": 4, "Hit3": 3}
+
+var score: int = 0
+var can_score: bool = true
+var label: Label3D
+
+func _ready():
+	label = get_tree().root.find_child("Points", true, false)
+
+	for zone_name in ZONES:
+		var area := get_node_or_null(zone_name) as Area3D
+		if area:
+			area.body_entered.connect(_on_zone_entered.bind(ZONES[zone_name]))
+
+func _on_zone_entered(body: Node3D, points: int):
+	if not body is RigidBody3D or not can_score:
+		return
+
+	score += points
+	print("Score: ", score)
+	if label:
+		label.text = str(score)
+	scored.emit(score)
+
+	can_score = false
+	await get_tree().create_timer(score_cooldown).timeout
+	can_score = true

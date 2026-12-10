@@ -1,26 +1,26 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dmvrjcqpjxf61"]
 
-[ext_resource type="Script" path="res://scripts/planet_select.gd" id="1_sel"]
-[ext_resource type="PackedScene" path="res://Quest2Controllers/OculusQuest2TouchController_Left.gltf" id="2_lft"]
-[ext_resource type="PackedScene" path="res://Quest2Controllers/OculusQuest2TouchController_Right.gltf" id="3_rgt"]
+[ext_resource type="Script" uid="uid://0kxphla23y55" path="res://scripts/planet_select.gd" id="1_sel"]
+[ext_resource type="PackedScene" uid="uid://cnwp7ndjr4s8y" path="res://Quest2Controllers/OculusQuest2TouchController_Left.gltf" id="2_lft"]
+[ext_resource type="PackedScene" uid="uid://bc8lh0rihgxvi" path="res://Quest2Controllers/OculusQuest2TouchController_Right.gltf" id="3_rgt"]
 
-[node name="PlanetSelect" type="Node3D"]
+[node name="PlanetSelect" type="Node3D" unique_id=494900357]
 script = ExtResource("1_sel")
 
-[node name="XROrigin3D" type="XROrigin3D" parent="."]
+[node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=63997372]
 current = true
 
-[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D"]
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=110912535]
 current = true
 
-[node name="Left" type="XRController3D" parent="XROrigin3D"]
+[node name="Left" type="XRController3D" parent="XROrigin3D" unique_id=1995273261]
 tracker = &"left_hand"
 
-[node name="OculusQuest2TouchController_Left" parent="XROrigin3D/Left" instance=ExtResource("2_lft")]
+[node name="OculusQuest2TouchController_Left" parent="XROrigin3D/Left" unique_id=2126350699 instance=ExtResource("2_lft")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="Right" type="XRController3D" parent="XROrigin3D"]
+[node name="Right" type="XRController3D" parent="XROrigin3D" unique_id=119740469]
 tracker = &"right_hand"
 
-[node name="OculusQuest2TouchController_Right" parent="XROrigin3D/Right" instance=ExtResource("3_rgt")]
+[node name="OculusQuest2TouchController_Right" parent="XROrigin3D/Right" unique_id=1211781123 instance=ExtResource("3_rgt")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)

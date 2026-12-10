@@ -1,21 +1,26 @@
 [gd_scene format=3 uid="uid://b2s412thmye5m"]
 
-[ext_resource type="Script" uid="uid://h3rxjy1be8qb" path="res://scripts/target.gd" id="1_d0mm1"]
+[ext_resource type="Script" uid="uid://chmoe0pawqkfi" path="res://score.gd" id="1_eqxxl"]
 [ext_resource type="PackedScene" uid="uid://b2xuuxlm5687r" path="res://assets/target.glb" id="2_imfcq"]
+[ext_resource type="PackedScene" uid="uid://ibpq6egb78ac" path="res://assets/baseball-model.glb" id="3_eqxxl"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_3rfgr"]
 height = 0.05
 radius = 0.35
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_r6rij"]
-height = 0.06
+height = 0.15
 radius = 0.36
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_ms4pv"]
+radius = 0.037
+
 [node name="Node3D" type="Node3D" unique_id=229941368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.2001678)
 
 [node name="Target" type="StaticBody3D" parent="." unique_id=1019013594]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.4479105)
-script = ExtResource("1_d0mm1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.1609683)
+script = ExtResource("1_eqxxl")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Target" unique_id=276584720]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.80517715, 0.014879227)
@@ -24,9 +29,55 @@ shape = SubResource("CylinderShape3D_3rfgr")
 [node name="Sketchfab_Scene" parent="Target" unique_id=1943596954 instance=ExtResource("2_imfcq")]
 transform = Transform3D(-4.371139e-09, 0, 0.1, 0, 0.1, 0, -0.1, 0, -4.371139e-09, 0, 0.8071048, 0)
 
-[node name="HitArea" type="Area3D" parent="Target" unique_id=1778289062]
+[node name="Hit" type="Area3D" parent="Target" unique_id=1778289062]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.80466485, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Target/HitArea" unique_id=1070957216]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target/Hit" unique_id=1070957216]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.006948948)
 shape = SubResource("CylinderShape3D_r6rij")
+
+[node name="Target2" type="StaticBody3D" parent="." unique_id=1311288072]
+transform = Transform3D(0.49497473, 0, 0.49497473, 0, 0.7, 0, -0.49497473, 0, 0.49497473, 3.791, 0, 3.926)
+script = ExtResource("1_eqxxl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target2" unique_id=2125435053]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.80517715, 0.014879227)
+shape = SubResource("CylinderShape3D_3rfgr")
+
+[node name="Sketchfab_Scene" parent="Target2" unique_id=1670796962 instance=ExtResource("2_imfcq")]
+transform = Transform3D(-4.371139e-09, 0, 0.1, 0, 0.1, 0, -0.1, 0, -4.371139e-09, 0, 0.8071048, 0)
+
+[node name="Hit2" type="Area3D" parent="Target2" unique_id=1596223205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.80466485, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target2/Hit2" unique_id=266802108]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.006948948)
+shape = SubResource("CylinderShape3D_r6rij")
+
+[node name="Target3" type="StaticBody3D" parent="." unique_id=2040755454]
+transform = Transform3D(1.4142135, 0, -1.4142135, 0, 2, 0, 1.4142135, 0, 1.4142135, -5.175431, 0, 5.9796286)
+script = ExtResource("1_eqxxl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target3" unique_id=2147395083]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.80517715, 0.014879227)
+shape = SubResource("CylinderShape3D_3rfgr")
+
+[node name="Sketchfab_Scene" parent="Target3" unique_id=1728797827 instance=ExtResource("2_imfcq")]
+transform = Transform3D(-4.371139e-09, 0, 0.1, 0, 0.1, 0, -0.1, 0, -4.371139e-09, 0, 0.8071048, 0)
+
+[node name="Hit3" type="Area3D" parent="Target3" unique_id=893272020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.80466485, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target3/Hit3" unique_id=1039154357]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.006948948)
+shape = SubResource("CylinderShape3D_r6rij")
+
+[node name="baseball" type="RigidBody3D" parent="." unique_id=1226633173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31239873, 0.30566952, -1.8021315)
+mass = 0.145
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="baseball" unique_id=911941156]
+shape = SubResource("SphereShape3D_ms4pv")
+
+[node name="Sketchfab_Scene" parent="baseball" unique_id=1850625614 instance=ExtResource("3_eqxxl")]
+transform = Transform3D(0.52, 0, 0, 0, 0.52, 0, 0, 0, 0.52, 0, -0.037777677, 0)

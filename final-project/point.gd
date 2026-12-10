@@ -1,4 +1,4 @@
-extends RigidBody3D
+extends CollisionShape3D
 
 signal scored(total_score: int)
 
@@ -9,11 +9,7 @@ var score: int = 0
 var can_score: bool = true
 
 
-func _ready():
-	# Required for contact signals to work
-	contact_monitor = true
-	max_contacts_reported = 4
-	#body_entered.connect(_on_body_entered)
+
 
 
 func _on_body_entered(body: Node):
@@ -29,7 +25,7 @@ func _on_body_entered(body: Node):
 		await get_tree().create_timer(score_cooldown).timeout
 		can_score = true
 		
-	if body.name == "Hoop2" and can_score:
+	if body.name == "Hit" and can_score:
 		score += 1
 		print("Score: ", score)
 		label.text = str(score)
@@ -48,3 +44,8 @@ func _on_body_entered(body: Node):
 		can_score = false
 		await get_tree().create_timer(score_cooldown).timeout
 		can_score = true
+
+
+func _on_area_3d_area_entered(area: Area3D) -> void:
+	score += 1
+	label.text = str(score)

@@ -91,14 +91,19 @@ func _on_button_pressed(button_name: String):
 		elif static_candidate_body.name == "Scene1_Button":
 			path = "res://scenes/BaseballTargets.tscn"
 			print("Baseball")
+		elif static_candidate_body.name == "Planets":
+			path = "res://scenes/PlanetSelect.tscn"
+			print("Planets")
 
-		if path != "":
+		if path != "" and path != "res://scenes/PlanetSelect.tscn":
 			# remove the previous one so they don't stack up
 			if is_instance_valid(spawned_scene):
 				spawned_scene.queue_free()
 			print("end")
 			spawned_scene = load(path).instantiate()
 			get_tree().current_scene.add_child(spawned_scene)
+		elif path == "res://scenes/PlanetSelect.tscn":
+			get_tree().change_scene_to_file(path)
 
 
 
