@@ -10,7 +10,7 @@ radius = 0.037
 script = ExtResource("1_t4mc3")
 
 [node name="basketball" type="RigidBody3D" parent="." unique_id=1976083559]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30410945, 1.5156314)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.121, 2, 0.129)
 mass = 0.6
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="basketball" unique_id=2089935553]

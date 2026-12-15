@@ -107,7 +107,7 @@ material = ExtResource("4_k36h6")
 shape = SubResource("BoxShape3D_81qvs")
 
 [node name="Ball" type="RigidBody3D" parent="WorldEnvironment" unique_id=227902364]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03991705, 2.4344354, -0.2605042)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0842491, 2.4344354, 0.26962)
 
 [node name="Shape" type="CSGSphere3D" parent="WorldEnvironment/Ball" unique_id=2124559988]
 radius = 0.1
@@ -161,7 +161,7 @@ size = Vector3(1.4, 1.4, 0.2)
 shape = SubResource("BoxShape3D_6rnu3")
 
 [node name="Selection Table" type="StaticBody3D" parent="WorldEnvironment" unique_id=1200496009]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.034114, 1.5362651, 0.55096626)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.198, 1.536, -1)
 collision_layer = 2
 
 [node name="Scene2_Button" type="StaticBody3D" parent="WorldEnvironment/Selection Table" unique_id=2040478420]
@@ -268,7 +268,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36228156, 0)
 shape = SubResource("SphereShape3D_faxpk")
 
 [node name="Holder" type="StaticBody3D" parent="WorldEnvironment" unique_id=2130327093]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.164, 0.6, 0.267)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2245024, 1.3840795, 0.267)
 
 [node name="Bottom" type="CSGBox3D" parent="WorldEnvironment/Holder" unique_id=303208527]
 size = Vector3(0.8, 0.1, 0.8)
@@ -310,10 +310,10 @@ shape = SubResource("BoxShape3D_3tqm0")
 
 [connection signal="button_pressed" from="XROrigin3D/Right" to="XROrigin3D/Right" method="_on_button_pressed"]
 [connection signal="button_released" from="XROrigin3D/Right" to="XROrigin3D/Right" method="_on_button_released"]
-[connection signal="body_entered" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_area_entered"]
 [connection signal="body_entered" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_area_entered"]
 [connection signal="body_entered" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_body_entered"]
-[connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_body_exited"]
 [connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_area_exited"]
+[connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_body_exited"]
 [connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_body_exited"]
 [connection signal="body_entered" from="WorldEnvironment/Ball" to="WorldEnvironment/Ball" method="_on_body_entered"]
