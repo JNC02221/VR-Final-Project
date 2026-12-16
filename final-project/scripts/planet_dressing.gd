@@ -65,7 +65,7 @@ func _look_of(which):
 			"floor": Color(0.40, 0.39, 0.37), "rock": Color(0.46, 0.45, 0.43),
 			"peak": Color(0.38, 0.37, 0.35), "cap": Color(0.62, 0.61, 0.59),
 			"peaks": "rock", "snowy": false,
-			"trees": 0, "craters": 22, "clouds": 0, "stars": 150,
+			"trees": 0, "craters": 22, "clouds": 0, "stars": 60,
 		}
 	return {
 		"name": "EARTH", "gravity": "9.8",
@@ -210,12 +210,12 @@ func _make_extras():
 	if look["stars"] > 0:
 		var spark = _glow(Color(1, 1, 1))
 		for i in look["stars"]:
-			var up = randf_range(0.05, 1.0)
+			var up = randf_range(0.15, 1.0)
 			var around = randf_range(0.0, TAU)
 			var ring = sqrt(1.0 - up * up)
 			_add(SphereMesh.new(), spark,
 				Vector3(ring * cos(around), up, ring * sin(around)) * 200.0,
-				Vector3.ONE * randf_range(0.5, 1.4))
+				Vector3.ONE * randf_range(0.9, 2.2))
 
 	# Something to look at in the sky, different on each world.
 	if planet == 1:
