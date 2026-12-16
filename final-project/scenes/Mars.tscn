@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bc8lh0rihgxvi" path="res://Quest2Controllers/OculusQuest2TouchController_Right.gltf" id="3_ybp2p"]
 [ext_resource type="Material" uid="uid://hrtads7ekyu1" path="res://Materal/Red.tres" id="4_k36h6"]
 [ext_resource type="Material" uid="uid://cxbk0o17eq1yi" path="res://Materal/Black.tres" id="5_6rnu3"]
+[ext_resource type="Script" path="res://scripts/planet_dressing.gd" id="90_dress"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_wn5kp"]
 radius = 0.2
@@ -307,6 +308,10 @@ shape = SubResource("BoxShape3D_lyxxm")
 
 [node name="Collide0" type="CollisionShape3D" parent="WorldEnvironment/Holder" unique_id=1189644610]
 shape = SubResource("BoxShape3D_3tqm0")
+
+[node name="PlanetDressing" type="Node3D" parent="."]
+script = ExtResource("90_dress")
+planet = 1
 
 [connection signal="button_pressed" from="XROrigin3D/Right" to="XROrigin3D/Right" method="_on_button_pressed"]
 [connection signal="button_released" from="XROrigin3D/Right" to="XROrigin3D/Right" method="_on_button_released"]

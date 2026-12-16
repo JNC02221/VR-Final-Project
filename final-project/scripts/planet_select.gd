@@ -1,14 +1,16 @@
 extends Node3D
-# Planet menu. Two planets float in front of you. Point the right controller at
+# Planet menu. The worlds float in front of you. Point the right controller at
 # one and pull the trigger to go there.
 
 const SCENES = [
 	"res://scenes/Earth.tscn",
 	"res://scenes/Mars.tscn",
+	"res://scenes/Jupiter.tscn",
+	"res://scenes/Moon.tscn",
 	"res://scenes/test-balls-targets.tscn",
 ]
-const RADIUS := 0.42
-const DISTANCE := -2.8
+const RADIUS := 0.34
+const DISTANCE := -3.2
 const HEIGHT := 1.55
 
 var globes = []
@@ -31,9 +33,11 @@ func _ready():
 	_make_space()
 	_make_text("CHOOSE A PLANET", 96, Vector3(0, 2.45, DISTANCE), Color(1, 1, 1))
 	_make_text("point with the right hand, pull the trigger", 44, Vector3(0, 0.62, DISTANCE), Color(0.70, 0.74, 0.82))
-	_make_planet(-1.35, "EARTH", "9.8 - normal shots", Color(0.21, 0.47, 0.72), Color(0.24, 0.55, 0.26))
-	_make_planet(0.0, "MARS", "3.71 - the ball floats", Color(0.76, 0.35, 0.20), Color(0.55, 0.24, 0.14))
-	_make_planet(1.35, "TEST COURT", "balls and targets", Color(0.42, 0.46, 0.42), Color(0.28, 0.32, 0.29))
+	_make_planet(-2.20, "EARTH", "9.8 - normal shots", Color(0.21, 0.47, 0.72), Color(0.24, 0.55, 0.26))
+	_make_planet(-1.10, "MARS", "3.73 - the ball floats", Color(0.76, 0.35, 0.20), Color(0.55, 0.24, 0.14))
+	_make_planet(0.0, "JUPITER", "24.79 - very heavy", Color(0.80, 0.64, 0.45), Color(0.64, 0.42, 0.28))
+	_make_planet(1.10, "THE MOON", "1.62 - the ball sails", Color(0.52, 0.51, 0.49), Color(0.37, 0.36, 0.34))
+	_make_planet(2.20, "TEST COURT", "balls and targets", Color(0.42, 0.46, 0.42), Color(0.28, 0.32, 0.29))
 	_make_pointer()
 
 	var right = get_node_or_null("XROrigin3D/Right")
