@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://h3rxjy1be8qb" path="res://scripts/target.gd" id="8_esa7e"]
 [ext_resource type="PackedScene" uid="uid://b2xuuxlm5687r" path="res://assets/target.glb" id="8_wyexa"]
 [ext_resource type="PackedScene" uid="uid://cyp41rwc3u4av" path="res://assets/basketball-hoop.glb" id="10_dmpqm"]
+[ext_resource type="PackedScene" uid="uid://dclj5ccsfdlk2" path="res://assets/shopping-cart.glb" id="11_2xb6n"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_2xb6n"]
 radius = 0.2
@@ -39,6 +40,18 @@ size = Vector3(1, 1, 0.1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2xb6n"]
 size = Vector3(0.07, 3.2, 0.07)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_un2ab"]
+size = Vector3(0.4552002, 0.018005371, 0.57141113)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yyhqv"]
+size = Vector3(0.048065186, 0.3734703, 0.6079407)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f26k3"]
+size = Vector3(0.41918945, 0.4008789, 0.020019531)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vekax"]
+size = Vector3(0.35882568, 0.27435303, 0.03173828)
 
 [node name="TestBallsTargets" type="Node3D" unique_id=1728645727]
 script = ExtResource("1_3dnam")
@@ -128,6 +141,7 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0
 shape = SubResource("CylinderShape3D_esa7e")
 
 [node name="Hoop" type="StaticBody3D" parent="WorldEnvironment" unique_id=2018074507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.7940242)
 
 [node name="Backboard" type="CollisionShape3D" parent="WorldEnvironment/Hoop" unique_id=26449777]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.760451, 0.43804944)
@@ -148,12 +162,37 @@ gizmo_extents = 1.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/Hoop/Area3D" unique_id=1031683804]
 
+[node name="ShoppingCart" type="StaticBody3D" parent="WorldEnvironment" unique_id=215637294]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="Sketchfab_Scene" parent="WorldEnvironment/ShoppingCart" unique_id=158466529 instance=ExtResource("11_2xb6n")]
+
+[node name="bottom" type="CollisionShape3D" parent="WorldEnvironment/ShoppingCart" unique_id=361575722]
+transform = Transform3D(1, 0, 0, 0, 0.99718904, 0.07492652, 0, -0.07492652, 0.99718904, 0.0010375977, 0.4144227, 0.16244167)
+shape = SubResource("BoxShape3D_un2ab")
+
+[node name="side1" type="CollisionShape3D" parent="WorldEnvironment/ShoppingCart" unique_id=508281191]
+transform = Transform3D(1, 0, 0, 0, 0.99669147, 0.08127749, 0, -0.08127749, 0.99669147, -0.20283508, 0.5905883, 0.1483812)
+shape = SubResource("BoxShape3D_yyhqv")
+
+[node name="side2" type="CollisionShape3D" parent="WorldEnvironment/ShoppingCart" unique_id=1138341690]
+transform = Transform3D(1, 0, 0, 0, 0.999922, 0.012496228, 0, -0.012496228, 0.999922, 0.20233414, 0.57899225, 0.13077095)
+shape = SubResource("BoxShape3D_yyhqv")
+
+[node name="back" type="CollisionShape3D" parent="WorldEnvironment/ShoppingCart" unique_id=180948832]
+transform = Transform3D(1, 0, 0, 0, 0.9638772, 0.26634687, 0, -0.26634687, 0.9638772, -0.01574707, 0.58038175, -0.17933834)
+shape = SubResource("BoxShape3D_f26k3")
+
+[node name="front" type="CollisionShape3D" parent="WorldEnvironment/ShoppingCart" unique_id=374624423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0069885254, 0.5914612, 0.44951653)
+shape = SubResource("BoxShape3D_vekax")
+
 [connection signal="button_pressed" from="XROrigin3D/Right" to="XROrigin3D/Right" method="_on_button_pressed"]
 [connection signal="button_released" from="XROrigin3D/Right" to="XROrigin3D/Right" method="_on_button_released"]
 [connection signal="body_entered" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_body_entered"]
-[connection signal="body_entered" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_area_entered"]
 [connection signal="body_entered" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_body_entered"]
-[connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_area_exited"]
+[connection signal="body_entered" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_area_entered"]
 [connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_body_exited"]
+[connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_area_exited"]
 [connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_body_exited"]
 [connection signal="body_entered" from="WorldEnvironment/basketball" to="WorldEnvironment/basketball" method="_on_body_entered"]
