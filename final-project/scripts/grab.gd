@@ -8,6 +8,7 @@ extends XRController3D
 @onready var grab_area: Area3D = $Area3D
 @onready var ball: RigidBody3D = $"../../WorldEnvironment/Ball"
 
+
 var held_body: RigidBody3D = null
 var candidate_body: RigidBody3D = null
 var static_candidate_body: StaticBody3D = null
@@ -36,28 +37,25 @@ func _physics_process(delta):
 	if held_body:
 		held_body.global_position = grab_area.global_position
 	
-	if !flag:
-		if ball.global_position.x > global_position.x + return_dist or ball.global_position.z > global_position.z + return_dist:
-			ball.linear_velocity = Vector3.ZERO
-			ball.angular_velocity = Vector3.ZERO
-			velocity_history.clear()
-			spot = global_position
-			spot.x = .5
-			ball.global_position = Vector3(-1.225,2,0.267)
-			
-		if ball.global_position.x < global_position.x - return_dist or ball.global_position.z < global_position.z - return_dist:
-			ball.linear_velocity = Vector3.ZERO
-			ball.angular_velocity = Vector3.ZERO
-			velocity_history.clear()
-			spot = global_position
-			spot.x = .5
-			ball.global_position = Vector3(-1.225,2,0.267)
-			
-	
-	if flag:
-		var distance := global_position.distance_to(ball.global_position)
-		print(distance)
-
+#	if !flag:
+#		if ball.global_position.x > global_position.x + return_dist or ball.global_position.z > global_position.z + return_dist:
+##			ball.angular_velocity = Vector3.ZERO
+#			velocity_history.clear()
+#			spot = global_position
+#			spot.x = .5
+#			ball.global_position = Vector3(-.5,2,.1)
+#			
+#		if ball.global_position.x < global_position.x - return_dist or ball.global_position.z < global_position.z - return_dist:
+#			ball.linear_velocity = Vector3.ZERO
+#			ball.angular_velocity = Vector3.ZERO
+#			velocity_history.clear()
+##			spot.x = .5
+	#		ball.global_position = Vector3(-.5,2,.1)
+	##
+#	if flag:
+#		var distance := global_position.distance_to(ball.global_position)
+#		print(distance)
+#
 func _get_throw_velocity() -> Vector3:
 	if velocity_history.is_empty():
 		return Vector3.ZERO
@@ -82,11 +80,11 @@ func _on_body_exited(body):
 		static_candidate_body = null
 
 func _on_button_pressed(button_name: String):
-	if button_name == "by_button":
+#	if button_name == "by_button":
 		#print("return")
-		ball.global_position = Vector3(-0.164,1,0.267)
-		ball.linear_velocity = Vector3.ZERO
-		ball.angular_velocity = Vector3.ZERO
+#		ball.global_position = Vector3(-.5,2,.1)
+#		ball.linear_velocity = Vector3.ZERO
+#		ball.angular_velocity = Vector3.ZERO
 	
 	if button_name == "trigger_click" and candidate_body:
 		held_body = candidate_body
@@ -100,12 +98,24 @@ func _on_button_pressed(button_name: String):
 		
 		if static_candidate_body.name == "Scene2_Button" and path != "res://scenes/BasketballHoop.tscn":
 			path = "res://scenes/BasketballHoop.tscn"
+			TargetScore.score = 0
+			var points_label = get_tree().root.find_child("Points", true, false)
+			if points_label:
+				points_label.text = "0"
 			print("Basketball")
 		elif static_candidate_body.name == "Scene1_Button" and path != "res://scenes/BaseballTargets.tscn":
 			path = "res://scenes/BaseballTargets.tscn"
+			TargetScore.score = 0
+			var points_label = get_tree().root.find_child("Points", true, false)
+			if points_label:
+				points_label.text = "0"
 			print("Baseball")
 		elif static_candidate_body.name == "Planets":
 			path = "res://scenes/PlanetSelect.tscn"
+			TargetScore.score = 0
+			var points_label = get_tree().root.find_child("Points", true, false)
+			if points_label:
+				points_label.text = "0"
 			print("Planets")
 
 		if path != "" and path != "res://scenes/PlanetSelect.tscn":
@@ -135,6 +145,6 @@ func _on_button_released(button_name: String):
 			ball1.linear_velocity = throw_velocity
 		
 		await get_tree().create_timer(5).timeout
-		ball.linear_velocity = Vector3.ZERO
-		ball.angular_velocity = Vector3.ZERO
-		ball1.global_position = Vector3(-1.225,2,0.267)
+		ball1.linear_velocity = Vector3.ZERO
+		ball1.angular_velocity = Vector3.ZERO
+		ball1.global_position = Vector3(-.5,2,.05)

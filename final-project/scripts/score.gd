@@ -1,3 +1,4 @@
+class_name TargetScore
 extends Node3D
 
 signal scored(total_score: int)
@@ -42,5 +43,5 @@ func _on_zone_entered(body: Node3D, points: int):
 	await get_tree().create_timer(3).timeout
 	body.linear_velocity = Vector3.ZERO
 	body.angular_velocity = Vector3.ZERO
-	body.global_position = cart.global_position
-	print(body.global_position)
+	body.global_position = Vector3(-.5,2,.05)
+	print(cart.global_position)

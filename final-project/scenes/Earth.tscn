@@ -7,6 +7,7 @@
 [ext_resource type="Material" uid="uid://cya074yxc1y5b" path="res://Materal/green.tres" id="4_sah3i"]
 [ext_resource type="PackedScene" uid="uid://ibpq6egb78ac" path="res://assets/baseball-model.glb" id="6_1ndth"]
 [ext_resource type="PackedScene" uid="uid://ohdsx7ii6uf6" path="res://assets/basketball-model.glb" id="7_2rxmh"]
+[ext_resource type="Material" uid="uid://cxbk0o17eq1yi" path="res://Materal/Black.tres" id="8_sah3i"]
 [ext_resource type="Script" uid="uid://b6ewlg3rqqbck" path="res://scripts/planet_dressing.gd" id="90_dress"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_x48c4"]
@@ -34,6 +35,15 @@ size = Vector3(1.4, 1.4, 0.2)
 size = Vector3(1.4, 1.4, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_d3dcg"]
+size = Vector3(1, 1, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_87ncg"]
+size = Vector3(0.7, 0.6, 0.08)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1ndth"]
+size = Vector3(0.7, 0.6, 0.08)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x48c4"]
 size = Vector3(1, 1, 0.05)
 
 [node name="Node3D" type="Node3D" unique_id=1042302383]
@@ -230,6 +240,58 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.2
 visible = false
 pixel_size = 0.01
 text = "0"
+
+[node name="Selection Table" type="StaticBody3D" parent="WorldEnvironment" unique_id=2099780158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28022438, 1.536, -0.78303)
+collision_layer = 2
+
+[node name="Scene2_Button" type="StaticBody3D" parent="WorldEnvironment/Selection Table" unique_id=773974593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5910628, -0.04820788, 0)
+collision_layer = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/Selection Table/Scene2_Button" unique_id=1596063393]
+shape = SubResource("BoxShape3D_87ncg")
+
+[node name="Button2" type="CSGBox3D" parent="WorldEnvironment/Selection Table/Scene2_Button" unique_id=1884100201]
+size = Vector3(0.7, 0.6, 0.08)
+material = ExtResource("8_sah3i")
+
+[node name="Scene1_Button" type="StaticBody3D" parent="WorldEnvironment/Selection Table" unique_id=30892594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5998795, -0.043468237, 0)
+collision_layer = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/Selection Table/Scene1_Button" unique_id=171431176]
+shape = SubResource("BoxShape3D_1ndth")
+
+[node name="Button2" type="CSGBox3D" parent="WorldEnvironment/Selection Table/Scene1_Button" unique_id=1118085805]
+size = Vector3(0.7, 0.6, 0.08)
+material = ExtResource("8_sah3i")
+
+[node name="Outer" type="CSGBox3D" parent="WorldEnvironment/Selection Table" unique_id=1222658737]
+size = Vector3(2, 1, 0.05)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/Selection Table" unique_id=261579223]
+shape = SubResource("BoxShape3D_x48c4")
+
+[node name="Sport1" type="Label3D" parent="WorldEnvironment/Selection Table" unique_id=683610478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63208866, 0.32513475, 0.027486563)
+pixel_size = 0.002
+text = "Baseball
+
+"
+
+[node name="Sport2" type="Label3D" parent="WorldEnvironment/Selection Table" unique_id=1789426754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5804341, 0.3355881, 0.02700001)
+pixel_size = 0.002
+text = "Basketball
+
+
+"
+
+[node name="Label3D" type="Label3D" parent="WorldEnvironment/Selection Table" unique_id=1723630823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57962227, 0.07813603)
+pixel_size = 0.002
+text = "Press the a button with your hand in the box to pick a sport"
 
 [node name="PlanetDressing" type="Node3D" parent="." unique_id=630330801]
 script = ExtResource("90_dress")
