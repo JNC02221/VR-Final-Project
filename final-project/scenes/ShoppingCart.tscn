@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dbfwrn3y4m56w"]
+
+[ext_resource type="PackedScene" uid="uid://dclj5ccsfdlk2" path="res://assets/shopping-cart.glb" id="1_2j52m"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gxkt7"]
+size = Vector3(0.4552002, 0.018005371, 0.57141113)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nvy8e"]
+size = Vector3(0.048065186, 0.3734703, 0.6079407)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_obatu"]
+size = Vector3(0.41918945, 0.4008789, 0.020019531)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i1c8k"]
+size = Vector3(0.35882568, 0.27435303, 0.03173828)
+
+[node name="ShoppingCart" type="Node3D" unique_id=1593136218]
+
+[node name="ShoppingCart" type="StaticBody3D" parent="." unique_id=1081814056]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="Sketchfab_Scene" parent="ShoppingCart" unique_id=158466529 instance=ExtResource("1_2j52m")]
+
+[node name="bottom" type="CollisionShape3D" parent="ShoppingCart" unique_id=1794748133]
+transform = Transform3D(1, 0, 0, 0, 0.99718904, 0.07492652, 0, -0.07492652, 0.99718904, 0.0010375977, 0.4144227, 0.16244167)
+shape = SubResource("BoxShape3D_gxkt7")
+
+[node name="side1" type="CollisionShape3D" parent="ShoppingCart" unique_id=2059738957]
+transform = Transform3D(1, 0, 0, 0, 0.99669147, 0.08127749, 0, -0.08127749, 0.99669147, -0.20283508, 0.5905883, 0.1483812)
+shape = SubResource("BoxShape3D_nvy8e")
+
+[node name="side2" type="CollisionShape3D" parent="ShoppingCart" unique_id=773194886]
+transform = Transform3D(1, 0, 0, 0, 0.999922, 0.012496228, 0, -0.012496228, 0.999922, 0.20233414, 0.57899225, 0.13077095)
+shape = SubResource("BoxShape3D_nvy8e")
+
+[node name="back" type="CollisionShape3D" parent="ShoppingCart" unique_id=1209014772]
+transform = Transform3D(1, 0, 0, 0, 0.9638772, 0.26634687, 0, -0.26634687, 0.9638772, -0.01574707, 0.58038175, -0.17933834)
+shape = SubResource("BoxShape3D_obatu")
+
+[node name="front" type="CollisionShape3D" parent="ShoppingCart" unique_id=1290620829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0069885254, 0.5914612, 0.44951653)
+shape = SubResource("BoxShape3D_i1c8k")
