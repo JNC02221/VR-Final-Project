@@ -7,7 +7,7 @@ signal scored(total_score: int)
 @onready var cart: Node3D = get_node("../ShoppingCart")
 
 # Area3D name : points
-const ZONES := {"Hoop": 2, "Hit": 1, "Hit2": 4, "Hit3": 3}
+const ZONES := {"Hoop": 2, "Hit": 1, "Hit2": 4, "Hit3": 3, "Hit4":5, "Hit5": 7, "Hit6": 15}
 
 static var score: int = 0
 var can_score: bool = true
