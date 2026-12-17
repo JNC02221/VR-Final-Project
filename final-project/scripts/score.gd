@@ -4,7 +4,7 @@ signal scored(total_score: int)
 
 @export var score_cooldown: float = 0.5
 
-@onready var cart: Node3D = get_node("../ShoppingCart")
+@onready var cart: Node3D = get_node("../Basket")
 
 # Area3D name : points
 const ZONES := {"Hoop": 2, "Hit": 1, "Hit2": 4, "Hit3": 3, "Hit4":5, "Hit5": 7, "Hit6": 15}
