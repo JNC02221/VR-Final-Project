@@ -6,7 +6,7 @@
 size = Vector3(0.38049316, 0.018615723, 0.35379028)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_o74ig"]
-size = Vector3(0.3943329, 0.45212555, 0.014587402)
+size = Vector3(0.394, 0.7, 0.015)
 
 [node name="Basket" type="Node3D" unique_id=1635917705]
 
@@ -19,11 +19,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, 0.5329292, 0.019)
 shape = SubResource("BoxShape3D_idgsc")
 
 [node name="side1" type="CollisionShape3D" parent="Basket" unique_id=803046923]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0063095093, 0.7511625, 0.18651277)
+transform = Transform3D(1, 0, 0, 0, 0.9827224, -0.18508546, 0, 0.18508546, 0.9827224, 0.0061549842, 0.7511625, 0.18651277)
 shape = SubResource("BoxShape3D_o74ig")
 
 [node name="side2" type="CollisionShape3D" parent="Basket" unique_id=1647860256]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0063095093, 0.7511625, -0.14741811)
+transform = Transform3D(1, 0, 0, 0, 0.9912146, 0.13226366, 0, -0.13226366, 0.9912146, -0.0063095093, 0.7511625, -0.22053555)
 shape = SubResource("BoxShape3D_o74ig")
 
 [node name="side3" type="CollisionShape3D" parent="Basket" unique_id=725512507]
@@ -31,5 +31,5 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.1
 shape = SubResource("BoxShape3D_o74ig")
 
 [node name="side4" type="CollisionShape3D" parent="Basket" unique_id=834080212]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.18115549, 0.7511625, 0.012736052)
+transform = Transform3D(-4.2839375e-08, 0.1987478, 0.9800507, 8.687542e-09, 0.9800507, -0.1987478, -1, 0, -4.371139e-08, 0.19837879, 0.7511625, 0.012736052)
 shape = SubResource("BoxShape3D_o74ig")

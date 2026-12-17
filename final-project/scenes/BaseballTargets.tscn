@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://chmoe0pawqkfi" path="res://scripts/score.gd" id="1_eqxxl"]
 [ext_resource type="PackedScene" uid="uid://b2xuuxlm5687r" path="res://assets/target.glb" id="2_imfcq"]
 [ext_resource type="PackedScene" uid="uid://ibpq6egb78ac" path="res://assets/baseball-model.glb" id="3_eqxxl"]
-[ext_resource type="PackedScene" uid="uid://dclj5ccsfdlk2" path="res://assets/shopping-cart.glb" id="4_ms4pv"]
+[ext_resource type="PackedScene" uid="uid://c43vi3xq4xdan" path="res://assets/basket.glb" id="4_ms4pv"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_3rfgr"]
 height = 0.05
@@ -17,16 +17,10 @@ radius = 0.36
 radius = 0.05
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hgvx6"]
-size = Vector3(0.4552002, 0.018005371, 0.57141113)
+size = Vector3(0.38049316, 0.018615723, 0.35379028)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_s85hp"]
-size = Vector3(0.02, 0.373, 0.608)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_0weyx"]
-size = Vector3(0.41918945, 0.4008789, 0.020019531)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_2fowf"]
-size = Vector3(0.35882568, 0.27435303, 0.03173828)
+size = Vector3(0.394, 0.7, 0.015)
 
 [node name="Node3D" type="Node3D" unique_id=229941368]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.2001678)
@@ -199,27 +193,27 @@ shape = SubResource("SphereShape3D_ms4pv")
 [node name="Sketchfab_Scene" parent="baseball6" unique_id=949540486 instance=ExtResource("3_eqxxl")]
 transform = Transform3D(0.52, 0, 0, 0, 0.52, 0, 0, 0, 0.52, 0, -0.037777677, 0)
 
-[node name="ShoppingCart" type="StaticBody3D" parent="." unique_id=852631251]
-transform = Transform3D(1.53, 0, 0, 0, 1.53, 0, 0, 0, 1.53, -0.72598284, 0, -1.868257)
+[node name="Basket" type="StaticBody3D" parent="." unique_id=2081969787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58309233, 0, -1.6748245)
 
-[node name="Sketchfab_Scene" parent="ShoppingCart" unique_id=510483254 instance=ExtResource("4_ms4pv")]
+[node name="basket" parent="Basket" unique_id=1859713075 instance=ExtResource("4_ms4pv")]
 
-[node name="bottom" type="CollisionShape3D" parent="ShoppingCart" unique_id=770645984]
-transform = Transform3D(1, 0, 0, 0, 0.99718904, 0.07492652, 0, -0.07492652, 0.99718904, 0.0010375977, 0.4144227, 0.16244167)
+[node name="bottom" type="CollisionShape3D" parent="Basket" unique_id=1771743694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, 0.5329292, 0.019)
 shape = SubResource("BoxShape3D_hgvx6")
 
-[node name="side1" type="CollisionShape3D" parent="ShoppingCart" unique_id=524687187]
-transform = Transform3D(0.9981504, -0.0049411943, 0.060592998, 8.806664e-10, 0.9966914, 0.08127748, -0.060794126, -0.08112715, 0.9948479, -0.2128039, 0.5905883, 0.1483812)
+[node name="side1" type="CollisionShape3D" parent="Basket" unique_id=500313237]
+transform = Transform3D(1, 0, 0, 0, 0.9827224, -0.18508546, 0, 0.18508546, 0.9827224, 0.0061549842, 0.7511625, 0.18651277)
 shape = SubResource("BoxShape3D_s85hp")
 
-[node name="side2" type="CollisionShape3D" parent="ShoppingCart" unique_id=567938365]
-transform = Transform3D(0.99685615, 0.0009901213, -0.07922743, 0, 0.99992204, 0.012496229, 0.07923362, -0.012456942, 0.99677837, 0.21065244, 0.57899225, 0.13077092)
+[node name="side2" type="CollisionShape3D" parent="Basket" unique_id=1190510448]
+transform = Transform3D(1, 0, 0, 0, 0.9912146, 0.13226366, 0, -0.13226366, 0.9912146, -0.0063095093, 0.7511625, -0.22053555)
 shape = SubResource("BoxShape3D_s85hp")
 
-[node name="back" type="CollisionShape3D" parent="ShoppingCart" unique_id=821191278]
-transform = Transform3D(1, 0, 0, 0, 0.9638772, 0.26634687, 0, -0.26634687, 0.9638772, -0.01574707, 0.58038175, -0.17933834)
-shape = SubResource("BoxShape3D_0weyx")
+[node name="side3" type="CollisionShape3D" parent="Basket" unique_id=1669783351]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.19904079, 0.7511625, 0.012736052)
+shape = SubResource("BoxShape3D_s85hp")
 
-[node name="front" type="CollisionShape3D" parent="ShoppingCart" unique_id=491663008]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0069885254, 0.5914612, 0.44951653)
-shape = SubResource("BoxShape3D_2fowf")
+[node name="side4" type="CollisionShape3D" parent="Basket" unique_id=1616273845]
+transform = Transform3D(-4.2839375e-08, 0.1987478, 0.9800507, 8.687542e-09, 0.9800507, -0.1987478, -1, 0, -4.371139e-08, 0.19837879, 0.7511625, 0.012736052)
+shape = SubResource("BoxShape3D_s85hp")
