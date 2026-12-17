@@ -73,7 +73,7 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0
 shape = SubResource("CylinderShape3D_r6rij")
 
 [node name="baseball" type="RigidBody3D" parent="." unique_id=1226633173]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.043, 1.631, 0.129)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.043, 1.9104354, -0.34438848)
 mass = 0.145
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="baseball" unique_id=911941156]
@@ -83,7 +83,7 @@ shape = SubResource("SphereShape3D_ms4pv")
 transform = Transform3D(0.52, 0, 0, 0, 0.52, 0, 0, 0, 0.52, 0, -0.037777677, 0)
 
 [node name="baseball2" type="RigidBody3D" parent="." unique_id=1525965883]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.043, 1.631, 0.24050319)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.043, 1.9104354, -0.23288524)
 mass = 0.145
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="baseball2" unique_id=1058132489]
@@ -93,7 +93,7 @@ shape = SubResource("SphereShape3D_ms4pv")
 transform = Transform3D(0.52, 0, 0, 0, 0.52, 0, 0, 0, 0.52, 0, -0.037777677, 0)
 
 [node name="baseball3" type="RigidBody3D" parent="." unique_id=255979058]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.043, 1.631, 0.37019837)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.043, 1.9104354, -0.103190064)
 mass = 0.145
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="baseball3" unique_id=520324341]
@@ -103,7 +103,7 @@ shape = SubResource("SphereShape3D_ms4pv")
 transform = Transform3D(0.52, 0, 0, 0, 0.52, 0, 0, 0, 0.52, 0, -0.037777677, 0)
 
 [node name="baseball4" type="RigidBody3D" parent="." unique_id=2045885419]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1919565, 1.631, 0.12899995)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1919565, 1.9104354, -0.34438848)
 mass = 0.145
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="baseball4" unique_id=2038860230]
@@ -113,7 +113,7 @@ shape = SubResource("SphereShape3D_ms4pv")
 transform = Transform3D(0.52, 0, 0, 0, 0.52, 0, 0, 0, 0.52, 0, -0.037777677, 0)
 
 [node name="baseball5" type="RigidBody3D" parent="." unique_id=1718102988]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.186766, 1.631, 0.23539507)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.186766, 1.9104354, -0.23799336)
 mass = 0.145
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="baseball5" unique_id=247661725]
@@ -123,7 +123,7 @@ shape = SubResource("SphereShape3D_ms4pv")
 transform = Transform3D(0.52, 0, 0, 0, 0.52, 0, 0, 0, 0.52, 0, -0.037777677, 0)
 
 [node name="baseball6" type="RigidBody3D" parent="." unique_id=1947614575]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1914485, 1.631, 0.36823452)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1914485, 1.9104354, -0.10515392)
 mass = 0.145
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="baseball6" unique_id=1031426233]
