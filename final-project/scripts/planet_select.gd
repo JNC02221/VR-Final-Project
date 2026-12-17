@@ -37,7 +37,7 @@ func _ready():
 	_make_planet(-1.10, "MARS", "3.73 - the ball floats", Color(0.76, 0.35, 0.20), Color(0.55, 0.24, 0.14))
 	_make_planet(0.0, "JUPITER", "24.79 - very heavy", Color(0.80, 0.64, 0.45), Color(0.64, 0.42, 0.28))
 	_make_planet(1.10, "THE MOON", "1.62 - the ball sails", Color(0.52, 0.51, 0.49), Color(0.37, 0.36, 0.34))
-	_make_planet(2.20, "TEST COURT", "balls and targets", Color(0.42, 0.46, 0.42), Color(0.28, 0.32, 0.29))
+	#_make_planet(2.20, "TEST COURT", "balls and targets", Color(0.42, 0.46, 0.42), Color(0.28, 0.32, 0.29))
 	_make_pointer()
 
 	var right = get_node_or_null("XROrigin3D/Right")
@@ -180,7 +180,7 @@ func _process(delta):
 
 
 func _on_button(button):
-	if loading or button != "ax_button" or hovered < 0:
+	if loading or button != "trigger_click" or hovered < 0:
 		return
 	loading = true
 	get_tree().change_scene_to_file(SCENES[hovered])

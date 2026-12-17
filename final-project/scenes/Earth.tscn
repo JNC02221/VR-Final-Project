@@ -8,7 +8,7 @@
 [ext_resource type="Material" uid="uid://cxbk0o17eq1yi" path="res://Materal/Black.tres" id="5_87ncg"]
 [ext_resource type="PackedScene" uid="uid://ibpq6egb78ac" path="res://assets/baseball-model.glb" id="6_1ndth"]
 [ext_resource type="PackedScene" uid="uid://ohdsx7ii6uf6" path="res://assets/basketball-model.glb" id="7_2rxmh"]
-[ext_resource type="Script" path="res://scripts/planet_dressing.gd" id="90_dress"]
+[ext_resource type="Script" uid="uid://b6ewlg3rqqbck" path="res://scripts/planet_dressing.gd" id="90_dress"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_x48c4"]
 radius = 0.2
@@ -36,9 +36,6 @@ size = Vector3(1.4, 1.4, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_d3dcg"]
 size = Vector3(1, 1, 0.05)
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_bh2ky"]
-radius = 0.2
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6m10s"]
 size = Vector3(0.8, 0.8, 0.1)
@@ -248,22 +245,6 @@ text = "Earth
 
 "
 
-[node name="Bowl" type="StaticBody3D" parent="WorldEnvironment" unique_id=416776171]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8400357, 0.6597463, 0.5951252)
-visible = false
-collision_layer = 3
-collision_mask = 3
-
-[node name="Out" type="CSGSphere3D" parent="WorldEnvironment/Bowl" unique_id=1018768140]
-
-[node name="In" type="CSGSphere3D" parent="WorldEnvironment/Bowl/Out" unique_id=1285792600]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17635453, 0)
-operation = 2
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/Bowl" unique_id=854905236]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36228156, 0)
-shape = SubResource("SphereShape3D_bh2ky")
-
 [node name="Distance" type="Label3D" parent="WorldEnvironment" unique_id=2128288715]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.8362093, 6.8756437, 8.10961)
 visible = false
@@ -376,9 +357,8 @@ text = "Basketball
 
 "
 
-[node name="PlanetDressing" type="Node3D" parent="."]
+[node name="PlanetDressing" type="Node3D" parent="." unique_id=630330801]
 script = ExtResource("90_dress")
-planet = 0
 
 [connection signal="button_pressed" from="XROrigin3D/Left" to="XROrigin3D/Left" method="_on_button_pressed"]
 [connection signal="button_released" from="XROrigin3D/Left" to="XROrigin3D/Left" method="_on_button_released"]
