@@ -7,7 +7,7 @@ signal scored(total_score: int)
 @onready var cart: Node3D = get_node("../Basket")
 
 # Area3D name : points
-const ZONES := {"Hoop": 2, "Hit": 1, "Hit2": 4, "Hit3": 3, "Hit4":5, "Hit5": 7, "Hit6": 15}
+const ZONES := {"Hoop": 1,"Hoop2": 2,"Hoop3": 3, "Hit": 1, "Hit2": 4, "Hit3": 3, "Hit4":5, "Hit5": 7, "Hit6": 15}
 
 static var score: int = 0
 var can_score: bool = true
@@ -27,11 +27,7 @@ func _on_zone_entered(body: Node3D, points: int):
 	if not body is RigidBody3D or not can_score:
 		return
 	
-	await get_tree().create_timer(3).timeout
-	body.linear_velocity = Vector3.ZERO
-	body.angular_velocity = Vector3.ZERO
-	body.global_position = cart.global_position
-	print(body.global_position)
+	
 	
 	score += points
 	print("Score: ", score)
@@ -42,3 +38,9 @@ func _on_zone_entered(body: Node3D, points: int):
 	can_score = false
 	await get_tree().create_timer(score_cooldown).timeout
 	can_score = true
+	
+	await get_tree().create_timer(3).timeout
+	body.linear_velocity = Vector3.ZERO
+	body.angular_velocity = Vector3.ZERO
+	body.global_position = cart.global_position
+	print(body.global_position)
