@@ -12,16 +12,16 @@ size = Vector3(1, 1, 0.1)
 size = Vector3(0.07, 3.2, 0.07)
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_qdv0u"]
-height = 0.25
+height = 0.01
 radius = 0.18
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_2kb86"]
-radius = 0.15
+radius = 0.125
 
 [node name="Node3D" type="Node3D" unique_id=95774373]
 
 [node name="BasketballHoop" type="StaticBody3D" parent="." unique_id=814837689]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 7.078802)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 4)
 script = ExtResource("1_2kb86")
 
 [node name="Backboard" type="CollisionShape3D" parent="BasketballHoop" unique_id=817058546]
@@ -42,7 +42,7 @@ gizmo_extents = 1.0
 [node name="Hoop" type="Area3D" parent="BasketballHoop" unique_id=886048686]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BasketballHoop/Hoop" unique_id=180586387]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2147714e-08, 2.4493158, 0.8252754)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0016425434, 2.559978, 0.79152393)
 shape = SubResource("CylinderShape3D_qdv0u")
 
 [node name="rim" type="StaticBody3D" parent="BasketballHoop" unique_id=1747454117]
@@ -50,7 +50,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.919919e-08, 2.5690727, 0.7
 script = ExtResource("3_l46xn")
 
 [node name="basketball" type="RigidBody3D" parent="." unique_id=1646340740]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 1.714, 0.464)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 1.714, 0.45140666)
 mass = 0.6
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="basketball" unique_id=770303703]
@@ -60,7 +60,7 @@ shape = SubResource("SphereShape3D_2kb86")
 transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 0, 0, 0)
 
 [node name="basketball2" type="RigidBody3D" parent="." unique_id=1750638211]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.714, 0.464)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3732488, 1.714, 0.464)
 mass = 0.6
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="basketball2" unique_id=1695784190]
@@ -70,7 +70,7 @@ shape = SubResource("SphereShape3D_2kb86")
 transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 0, 0, 0)
 
 [node name="basketball3" type="RigidBody3D" parent="." unique_id=673005780]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.714, 0.13)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3730284, 1.714, 0.14287063)
 mass = 0.6
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="basketball3" unique_id=724825236]
@@ -80,7 +80,7 @@ shape = SubResource("SphereShape3D_2kb86")
 transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 0, 0, 0)
 
 [node name="basketball4" type="RigidBody3D" parent="." unique_id=141732073]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 1.714, 0.13)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0698204, 1.714, 0.13873139)
 mass = 0.6
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="basketball4" unique_id=1003019929]

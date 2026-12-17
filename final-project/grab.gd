@@ -17,6 +17,7 @@ var last_pos: Vector3
 var velocity_history: Array[Vector3] = []
 var v: Vector3
 var spot: Vector3
+var path: String
 
 
 func _ready():
@@ -96,11 +97,11 @@ func _on_button_pressed(button_name: String):
 		
 	if button_name == "ax_button" and static_candidate_body:
 		print("game")
-		var path := ""
-		if static_candidate_body.name == "Scene2_Button":
+		
+		if static_candidate_body.name == "Scene2_Button" and path != "res://scenes/BasketballHoop.tscn":
 			path = "res://scenes/BasketballHoop.tscn"
 			print("Basketball")
-		elif static_candidate_body.name == "Scene1_Button":
+		elif static_candidate_body.name == "Scene1_Button" and path != "res://scenes/BaseballTargets.tscn":
 			path = "res://scenes/BaseballTargets.tscn"
 			print("Baseball")
 		elif static_candidate_body.name == "Planets":
@@ -133,7 +134,7 @@ func _on_button_released(button_name: String):
 		if is_instance_valid(ball1):
 			ball1.linear_velocity = throw_velocity
 		
-		await get_tree().create_timer(10).timeout
+		await get_tree().create_timer(3).timeout
 		ball.linear_velocity = Vector3.ZERO
 		ball.angular_velocity = Vector3.ZERO
 		ball1.global_position = Vector3(-1.225,2,0.267)

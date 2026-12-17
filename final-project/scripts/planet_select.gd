@@ -43,6 +43,9 @@ func _ready():
 	var right = get_node_or_null("XROrigin3D/Right")
 	if right:
 		right.button_pressed.connect(_on_button)
+		
+	await get_tree().process_frame
+	XRServer.center_on_hmd(XRServer.RESET_FULL_ROTATION, true)
 
 
 func _make_space():
