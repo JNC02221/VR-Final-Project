@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://b6ewlg3rqqbck" path="res://scripts/planet_dressing.gd" id="90_dress"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_x48c4"]
-radius = 0.2
+radius = 0.1
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_hkdbl"]
 radius = 0.1
@@ -257,6 +257,8 @@ planet = 2
 
 [connection signal="button_pressed" from="XROrigin3D/Left" to="XROrigin3D/Left" method="_on_button_pressed"]
 [connection signal="button_released" from="XROrigin3D/Left" to="XROrigin3D/Left" method="_on_button_released"]
+[connection signal="body_entered" from="XROrigin3D/Left/Area3D" to="XROrigin3D/Left" method="_on_body_entered"]
+[connection signal="body_exited" from="XROrigin3D/Left/Area3D" to="XROrigin3D/Left" method="_on_body_exited"]
 [connection signal="button_pressed" from="XROrigin3D/Right" to="XROrigin3D/Right" method="_on_button_pressed"]
 [connection signal="button_released" from="XROrigin3D/Right" to="XROrigin3D/Right" method="_on_button_released"]
 [connection signal="body_entered" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_body_entered"]

@@ -239,7 +239,7 @@ func _make_extras():
 
 func _make_sign():
 	var sign_text = Label3D.new()
-	sign_text.text = look["name"] + "\ngravity " + look["gravity"] + "\npress B for the menu"
+	sign_text.text = look["name"] + "\ngravity " + look["gravity"] + "\npress B on the right controller for the menu"
 	sign_text.font_size = 90
 	sign_text.pixel_size = 0.004
 	sign_text.outline_size = 16

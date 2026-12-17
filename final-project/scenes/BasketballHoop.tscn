@@ -7,10 +7,10 @@
 [ext_resource type="Script" uid="uid://cy04wqrkfxl7v" path="res://scripts/rim.gd" id="3_l46xn"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_crxpb"]
-size = Vector3(0.38049316, 0.018615723, 0.35379028)
+size = Vector3(0.46340942, 0.020050049, 0.6784134)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dw13i"]
-size = Vector3(0.394, 0.7, 0.015)
+size = Vector3(0.394, 0.57642823, 0.015)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fefp1"]
 size = Vector3(1, 1, 0.1)
@@ -28,28 +28,29 @@ radius = 0.125
 [node name="Node3D" type="Node3D" unique_id=95774373]
 
 [node name="Basket" type="StaticBody3D" parent="." unique_id=1669896039]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.583, 0, -1.408)
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -1.2063165, 0, 0)
 
 [node name="basket" parent="Basket" unique_id=1859713075 instance=ExtResource("1_batrh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2933576, 0, 0)
 
 [node name="bottom" type="CollisionShape3D" parent="Basket" unique_id=1248421416]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, 0.5329292, 0.019)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2934999, 0.532212, 0.121878564)
 shape = SubResource("BoxShape3D_crxpb")
 
 [node name="side1" type="CollisionShape3D" parent="Basket" unique_id=1341825051]
-transform = Transform3D(1, 0, 0, 0, 0.9827224, -0.18508546, 0, 0.18508546, 0.9827224, 0.0061549842, 0.7511625, 0.18651277)
+transform = Transform3D(1, 0, 0, 0, 0.98272246, -0.18508546, 0, 0.18508546, 0.98272246, 0.29951262, 0.7511625, 0.18651277)
 shape = SubResource("BoxShape3D_dw13i")
 
 [node name="side2" type="CollisionShape3D" parent="Basket" unique_id=550166562]
-transform = Transform3D(1, 0, 0, 0, 0.9912146, 0.13226366, 0, -0.13226366, 0.9912146, -0.0063095093, 0.7511625, -0.22053555)
+transform = Transform3D(1, 0, 0, 0, 0.99121463, 0.13226366, 0, -0.13226366, 0.99121463, 0.2870481, 0.7511625, -0.22053556)
 shape = SubResource("BoxShape3D_dw13i")
 
 [node name="side3" type="CollisionShape3D" parent="Basket" unique_id=1597754806]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.19904079, 0.7511625, 0.012736052)
+transform = Transform3D(-4.2529408e-08, -0.23097615, 0.9729592, -1.0096289e-08, 0.9729592, 0.23097615, -1, -1.3128599e-15, -4.371138e-08, 0.037553728, 0.69179714, 0.012736052)
 shape = SubResource("BoxShape3D_dw13i")
 
 [node name="side4" type="CollisionShape3D" parent="Basket" unique_id=2013624052]
-transform = Transform3D(-4.2839375e-08, 0.1987478, 0.9800507, 8.687542e-09, 0.9800507, -0.1987478, -1, 0, -4.371139e-08, 0.19837879, 0.7511625, 0.012736052)
+transform = Transform3D(-4.2839375e-08, 0.1987478, 0.98005074, 8.687542e-09, 0.98005074, -0.1987478, -1, 0, -4.371139e-08, 0.49173644, 0.7511625, 0.012736052)
 shape = SubResource("BoxShape3D_dw13i")
 
 [node name="BasketballHoop" type="StaticBody3D" parent="." unique_id=814837689]
@@ -144,44 +145,44 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53022015, 1.1645806, 0.097
 mass = 0.6
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="basketball" unique_id=770303703]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09681815, 0, -1.381099)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10198712, 0, 0.08310765)
 shape = SubResource("SphereShape3D_2kb86")
 
 [node name="Sketchfab_Scene" parent="basketball" unique_id=81118796 instance=ExtResource("3_2kb86")]
-transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 0.09681815, 0, -1.381099)
+transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, -0.10198712, 0, 0.08310765)
 
 [node name="basketball2" type="RigidBody3D" parent="." unique_id=1750638211]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.853469, 1.1645806, 0.10995191)
 mass = 0.6
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="basketball2" unique_id=1695784190]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09681815, 0, -1.381099)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10198712, 0, 0.08310771)
 shape = SubResource("SphereShape3D_2kb86")
 
 [node name="Sketchfab_Scene" parent="basketball2" unique_id=1706750198 instance=ExtResource("3_2kb86")]
-transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 0.09681815, 0, -1.381099)
+transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, -0.10198712, 0, 0.08310771)
 
 [node name="basketball3" type="RigidBody3D" parent="." unique_id=673005780]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8532486, 1.1645806, -0.21117744)
 mass = 0.6
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="basketball3" unique_id=724825236]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09681815, 0, -1.381099)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.101987004, 0, 0.08310762)
 shape = SubResource("SphereShape3D_2kb86")
 
 [node name="Sketchfab_Scene" parent="basketball3" unique_id=110100386 instance=ExtResource("3_2kb86")]
-transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 0.09681815, 0, -1.381099)
+transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, -0.101987004, 0, 0.08310762)
 
 [node name="basketball4" type="RigidBody3D" parent="." unique_id=141732073]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5500406, 1.1645806, -0.21531668)
 mass = 0.6
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="basketball4" unique_id=1003019929]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09681815, 0, -1.381099)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10198712, 0, 0.08310768)
 shape = SubResource("SphereShape3D_2kb86")
 
 [node name="Sketchfab_Scene" parent="basketball4" unique_id=1833168679 instance=ExtResource("3_2kb86")]
-transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 0.09681815, 0, -1.381099)
+transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, -0.10198712, 0, 0.08310768)
 
 [connection signal="area_entered" from="BasketballHoop/Hoop" to="BasketballHoop/Hoop/CollisionShape3D" method="_on_area_3d_area_entered"]
 [connection signal="area_entered" from="BasketballHoop2/Hoop2" to="BasketballHoop2/Hoop2/CollisionShape3D" method="_on_area_3d_area_entered"]

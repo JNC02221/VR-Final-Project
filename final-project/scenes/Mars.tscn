@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://b6ewlg3rqqbck" path="res://scripts/planet_dressing.gd" id="90_dress"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_wn5kp"]
-radius = 0.2
+radius = 0.1
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_0qe52"]
 radius = 0.1
@@ -190,6 +190,11 @@ text = "Basketball
 
 "
 
+[node name="Label3D" type="Label3D" parent="WorldEnvironment/Selection Table" unique_id=689630456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5929048, 0.0857681)
+pixel_size = 0.002
+text = "Press x or a while over the button to pick which sport you would like to play"
+
 [node name="Score_Board" type="StaticBody3D" parent="WorldEnvironment" unique_id=1048721114]
 transform = Transform3D(-0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, -0.64278764, 8.2945385, 3.9778595, 10.177786)
 collision_layer = 2
@@ -212,9 +217,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04746151, -0.10846615, 0.1
 pixel_size = 0.01
 text = "0"
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=251462785]
-transform = Transform3D(0.6429801, 0.57869816, -0.5016823, -0.45625043, 0.81554186, 0.35598746, 0.6151522, -1.2337217e-07, 0.78840846, -24.75739, 30.198645, 25.342873)
-
 [node name="Title" type="Label3D" parent="WorldEnvironment" unique_id=1598028755]
 transform = Transform3D(-0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, -0.64278764, 8.295, 4.918973, 10.178)
 pixel_size = 0.01
@@ -225,14 +227,17 @@ text = "Mars
 
 [node name="PlanetDressing" type="Node3D" parent="." unique_id=930288201]
 script = ExtResource("90_dress")
-planet = 1
 
+[connection signal="button_pressed" from="XROrigin3D/Left" to="XROrigin3D/Left" method="_on_button_pressed"]
+[connection signal="button_released" from="XROrigin3D/Left" to="XROrigin3D/Left" method="_on_button_released"]
+[connection signal="body_entered" from="XROrigin3D/Left/Area3D" to="XROrigin3D/Left" method="_on_body_entered"]
+[connection signal="body_exited" from="XROrigin3D/Left/Area3D" to="XROrigin3D/Left" method="_on_body_exited"]
 [connection signal="button_pressed" from="XROrigin3D/Right" to="XROrigin3D/Right" method="_on_button_pressed"]
 [connection signal="button_released" from="XROrigin3D/Right" to="XROrigin3D/Right" method="_on_button_released"]
 [connection signal="body_entered" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_body_entered"]
 [connection signal="body_entered" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_body_entered"]
 [connection signal="body_entered" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_area_entered"]
-[connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_body_exited"]
 [connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_area_exited"]
+[connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_body_exited"]
 [connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_body_exited"]
 [connection signal="body_entered" from="WorldEnvironment/Ball" to="WorldEnvironment/Ball" method="_on_body_entered"]

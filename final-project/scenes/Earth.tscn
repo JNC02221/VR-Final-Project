@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://b6ewlg3rqqbck" path="res://scripts/planet_dressing.gd" id="90_dress"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_x48c4"]
-radius = 0.2
+radius = 0.1
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_hkdbl"]
 radius = 0.1
