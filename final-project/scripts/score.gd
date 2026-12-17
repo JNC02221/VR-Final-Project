@@ -26,7 +26,8 @@ func _ready():
 func _on_zone_entered(body: Node3D, points: int):
 	if not body is RigidBody3D or not can_score:
 		return
-		
+	
+	await get_tree().create_timer(3).timeout
 	body.linear_velocity = Vector3.ZERO
 	body.angular_velocity = Vector3.ZERO
 	body.global_position = cart.global_position
