@@ -134,7 +134,7 @@ func _on_button_released(button_name: String):
 		if is_instance_valid(ball1):
 			ball1.linear_velocity = throw_velocity
 		
-		await get_tree().create_timer(3).timeout
+		await get_tree().create_timer(5).timeout
 		ball.linear_velocity = Vector3.ZERO
 		ball.angular_velocity = Vector3.ZERO
 		ball1.global_position = Vector3(-1.225,2,0.267)

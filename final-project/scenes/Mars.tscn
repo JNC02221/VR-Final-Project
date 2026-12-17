@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dh261ejt7qltd"]
 
-[ext_resource type="Script" uid="uid://dyjchk3fnudvf" path="res://grab.gd" id="1_81qvs"]
+[ext_resource type="Script" uid="uid://dyjchk3fnudvf" path="res://scripts/grab.gd" id="1_81qvs"]
 [ext_resource type="Script" uid="uid://cjxvijir5yjca" path="res://Main.gd" id="1_rx1wp"]
 [ext_resource type="PackedScene" uid="uid://cnwp7ndjr4s8y" path="res://Quest2Controllers/OculusQuest2TouchController_Left.gltf" id="2_rx1wp"]
 [ext_resource type="PackedScene" uid="uid://bc8lh0rihgxvi" path="res://Quest2Controllers/OculusQuest2TouchController_Right.gltf" id="3_ybp2p"]
@@ -38,21 +38,6 @@ size = Vector3(0.7, 0.6, 0.08)
 [sub_resource type="BoxShape3D" id="BoxShape3D_jlbhl"]
 size = Vector3(1, 1, 0.05)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_fju13"]
-size = Vector3(0.8, 0.8, 0.1)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_jef22"]
-size = Vector3(0.8, 0.8, 0.1)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_jo5u0"]
-size = Vector3(0.1, 0.8, 0.8)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_lyxxm"]
-size = Vector3(0.1, 0.8, 0.8)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_3tqm0"]
-size = Vector3(0.8, 0.1, 0.8)
-
 [node name="Node3D" type="Node3D" unique_id=13028838]
 script = ExtResource("1_rx1wp")
 scene_gravity = 3.73
@@ -65,6 +50,7 @@ current = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.862871, 0, -1.2375048)
 tracker = &"left_hand"
 script = ExtResource("1_81qvs")
+return_dist = 15
 
 [node name="Area3D" type="Area3D" parent="XROrigin3D/Left" unique_id=2129811750]
 
@@ -78,6 +64,7 @@ shape = SubResource("SphereShape3D_wn5kp")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47875464, 0, -1.1116616)
 tracker = &"right_hand"
 script = ExtResource("1_81qvs")
+return_dist = 15
 
 [node name="Area3D" type="Area3D" parent="XROrigin3D/Right" unique_id=1658733736]
 
@@ -157,7 +144,7 @@ size = Vector3(1.4, 1.4, 0.2)
 shape = SubResource("BoxShape3D_6rnu3")
 
 [node name="Selection Table" type="StaticBody3D" parent="WorldEnvironment" unique_id=1200496009]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.198, 1.536, -0.78303)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47534567, 1.536, -0.78303)
 collision_layer = 2
 
 [node name="Scene2_Button" type="StaticBody3D" parent="WorldEnvironment/Selection Table" unique_id=2040478420]
@@ -236,47 +223,6 @@ text = "Mars
 
 "
 
-[node name="Holder" type="StaticBody3D" parent="WorldEnvironment" unique_id=2130327093]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2245024, 1.1468388, 0.267)
-
-[node name="Bottom" type="CSGBox3D" parent="WorldEnvironment/Holder" unique_id=303208527]
-size = Vector3(0.8, 0.1, 0.8)
-
-[node name="Wall1" type="CSGBox3D" parent="WorldEnvironment/Holder" unique_id=353795054]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4)
-size = Vector3(0.8, 0.8, 0.1)
-
-[node name="Wall2" type="CSGBox3D" parent="WorldEnvironment/Holder" unique_id=129922932]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0, 0)
-size = Vector3(0.1, 0.8, 0.8)
-
-[node name="Wall3" type="CSGBox3D" parent="WorldEnvironment/Holder" unique_id=1367081198]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4)
-size = Vector3(0.8, 0.8, 0.1)
-
-[node name="Wall4" type="CSGBox3D" parent="WorldEnvironment/Holder" unique_id=1719813615]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 0)
-size = Vector3(0.1, 0.8, 0.8)
-
-[node name="Collide1" type="CollisionShape3D" parent="WorldEnvironment/Holder" unique_id=1579546701]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4)
-shape = SubResource("BoxShape3D_fju13")
-
-[node name="Collide3" type="CollisionShape3D" parent="WorldEnvironment/Holder" unique_id=1988700420]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4)
-shape = SubResource("BoxShape3D_jef22")
-
-[node name="Collide2" type="CollisionShape3D" parent="WorldEnvironment/Holder" unique_id=897860629]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0, 0)
-shape = SubResource("BoxShape3D_jo5u0")
-
-[node name="Collide4" type="CollisionShape3D" parent="WorldEnvironment/Holder" unique_id=1439744382]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 0)
-shape = SubResource("BoxShape3D_lyxxm")
-
-[node name="Collide0" type="CollisionShape3D" parent="WorldEnvironment/Holder" unique_id=1189644610]
-shape = SubResource("BoxShape3D_3tqm0")
-
 [node name="PlanetDressing" type="Node3D" parent="." unique_id=930288201]
 script = ExtResource("90_dress")
 planet = 1
@@ -286,7 +232,7 @@ planet = 1
 [connection signal="body_entered" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_body_entered"]
 [connection signal="body_entered" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_body_entered"]
 [connection signal="body_entered" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_area_entered"]
-[connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_area_exited"]
 [connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_body_exited"]
+[connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_area_3d_area_exited"]
 [connection signal="body_exited" from="XROrigin3D/Right/Area3D" to="XROrigin3D/Right" method="_on_body_exited"]
 [connection signal="body_entered" from="WorldEnvironment/Ball" to="WorldEnvironment/Ball" method="_on_body_entered"]

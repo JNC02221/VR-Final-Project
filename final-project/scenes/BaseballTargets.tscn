@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://b2s412thmye5m"]
 
-[ext_resource type="Script" uid="uid://chmoe0pawqkfi" path="res://score.gd" id="1_eqxxl"]
+[ext_resource type="Script" uid="uid://chmoe0pawqkfi" path="res://scripts/score.gd" id="1_eqxxl"]
 [ext_resource type="PackedScene" uid="uid://b2xuuxlm5687r" path="res://assets/target.glb" id="2_imfcq"]
 [ext_resource type="PackedScene" uid="uid://ibpq6egb78ac" path="res://assets/baseball-model.glb" id="3_eqxxl"]
+[ext_resource type="PackedScene" uid="uid://dclj5ccsfdlk2" path="res://assets/shopping-cart.glb" id="4_ms4pv"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_3rfgr"]
 height = 0.05
@@ -14,6 +15,18 @@ radius = 0.36
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ms4pv"]
 radius = 0.05
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hgvx6"]
+size = Vector3(0.4552002, 0.018005371, 0.57141113)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s85hp"]
+size = Vector3(0.02, 0.373, 0.608)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0weyx"]
+size = Vector3(0.41918945, 0.4008789, 0.020019531)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2fowf"]
+size = Vector3(0.35882568, 0.27435303, 0.03173828)
 
 [node name="Node3D" type="Node3D" unique_id=229941368]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.2001678)
@@ -73,7 +86,7 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0
 shape = SubResource("CylinderShape3D_r6rij")
 
 [node name="baseball" type="RigidBody3D" parent="." unique_id=1226633173]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.043, 1.9104354, -0.34438848)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9015759, 0.8577465, -1.7087743)
 mass = 0.145
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="baseball" unique_id=911941156]
@@ -83,7 +96,7 @@ shape = SubResource("SphereShape3D_ms4pv")
 transform = Transform3D(0.52, 0, 0, 0, 0.52, 0, 0, 0, 0.52, 0, -0.037777677, 0)
 
 [node name="baseball2" type="RigidBody3D" parent="." unique_id=1525965883]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.043, 1.9104354, -0.23288524)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9015759, 0.8577465, -1.597271)
 mass = 0.145
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="baseball2" unique_id=1058132489]
@@ -93,7 +106,7 @@ shape = SubResource("SphereShape3D_ms4pv")
 transform = Transform3D(0.52, 0, 0, 0, 0.52, 0, 0, 0, 0.52, 0, -0.037777677, 0)
 
 [node name="baseball3" type="RigidBody3D" parent="." unique_id=255979058]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.043, 1.9104354, -0.103190064)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9015759, 0.8577465, -1.4675758)
 mass = 0.145
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="baseball3" unique_id=520324341]
@@ -103,7 +116,7 @@ shape = SubResource("SphereShape3D_ms4pv")
 transform = Transform3D(0.52, 0, 0, 0, 0.52, 0, 0, 0, 0.52, 0, -0.037777677, 0)
 
 [node name="baseball4" type="RigidBody3D" parent="." unique_id=2045885419]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1919565, 1.9104354, -0.34438848)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0505323, 0.8577465, -1.7087743)
 mass = 0.145
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="baseball4" unique_id=2038860230]
@@ -113,7 +126,7 @@ shape = SubResource("SphereShape3D_ms4pv")
 transform = Transform3D(0.52, 0, 0, 0, 0.52, 0, 0, 0, 0.52, 0, -0.037777677, 0)
 
 [node name="baseball5" type="RigidBody3D" parent="." unique_id=1718102988]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.186766, 1.9104354, -0.23799336)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.045342, 0.8577465, -1.6023791)
 mass = 0.145
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="baseball5" unique_id=247661725]
@@ -123,7 +136,7 @@ shape = SubResource("SphereShape3D_ms4pv")
 transform = Transform3D(0.52, 0, 0, 0, 0.52, 0, 0, 0, 0.52, 0, -0.037777677, 0)
 
 [node name="baseball6" type="RigidBody3D" parent="." unique_id=1947614575]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1914485, 1.9104354, -0.10515392)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0500243, 0.8577465, -1.4695396)
 mass = 0.145
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="baseball6" unique_id=1031426233]
@@ -131,3 +144,28 @@ shape = SubResource("SphereShape3D_ms4pv")
 
 [node name="Sketchfab_Scene" parent="baseball6" unique_id=949540486 instance=ExtResource("3_eqxxl")]
 transform = Transform3D(0.52, 0, 0, 0, 0.52, 0, 0, 0, 0.52, 0, -0.037777677, 0)
+
+[node name="ShoppingCart" type="StaticBody3D" parent="." unique_id=852631251]
+transform = Transform3D(1.53, 0, 0, 0, 1.53, 0, 0, 0, 1.53, -0.95091283, 0, -1.868257)
+
+[node name="Sketchfab_Scene" parent="ShoppingCart" unique_id=510483254 instance=ExtResource("4_ms4pv")]
+
+[node name="bottom" type="CollisionShape3D" parent="ShoppingCart" unique_id=770645984]
+transform = Transform3D(1, 0, 0, 0, 0.99718904, 0.07492652, 0, -0.07492652, 0.99718904, 0.0010375977, 0.4144227, 0.16244167)
+shape = SubResource("BoxShape3D_hgvx6")
+
+[node name="side1" type="CollisionShape3D" parent="ShoppingCart" unique_id=524687187]
+transform = Transform3D(0.9981504, -0.0049411943, 0.060592998, 8.806664e-10, 0.9966914, 0.08127748, -0.060794126, -0.08112715, 0.9948479, -0.2128039, 0.5905883, 0.1483812)
+shape = SubResource("BoxShape3D_s85hp")
+
+[node name="side2" type="CollisionShape3D" parent="ShoppingCart" unique_id=567938365]
+transform = Transform3D(0.99685615, 0.0009901213, -0.07922743, 0, 0.99992204, 0.012496229, 0.07923362, -0.012456942, 0.99677837, 0.21065244, 0.57899225, 0.13077092)
+shape = SubResource("BoxShape3D_s85hp")
+
+[node name="back" type="CollisionShape3D" parent="ShoppingCart" unique_id=821191278]
+transform = Transform3D(1, 0, 0, 0, 0.9638772, 0.26634687, 0, -0.26634687, 0.9638772, -0.01574707, 0.58038175, -0.17933834)
+shape = SubResource("BoxShape3D_0weyx")
+
+[node name="front" type="CollisionShape3D" parent="ShoppingCart" unique_id=491663008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0069885254, 0.5914612, 0.44951653)
+shape = SubResource("BoxShape3D_2fowf")
