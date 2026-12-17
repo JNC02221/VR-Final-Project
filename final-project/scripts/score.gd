@@ -4,6 +4,8 @@ signal scored(total_score: int)
 
 @export var score_cooldown: float = 0.5
 
+@onready var cart: Node3D = get_node("../ShoppingCart")
+
 # Area3D name : points
 const ZONES := {"Hoop": 2, "Hit": 1, "Hit2": 4, "Hit3": 3}
 
@@ -27,7 +29,7 @@ func _on_zone_entered(body: Node3D, points: int):
 		
 	body.linear_velocity = Vector3.ZERO
 	body.angular_velocity = Vector3.ZERO
-	body.global_position = Vector3(-1.225,2,0.267)
+	body.global_position = cart.global_position
 	print(body.global_position)
 	
 	score += points

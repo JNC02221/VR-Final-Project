@@ -27,7 +27,7 @@ func _ready():
 		right.button_pressed.connect(_on_button)
 		
 	await get_tree().process_frame
-	XRServer.center_on_hmd(XRServer.RESET_FULL_ROTATION, true)
+	XRServer.center_on_hmd(XRServer.RESET_BUT_KEEP_TILT, true)
 
 
 func _on_button(button):

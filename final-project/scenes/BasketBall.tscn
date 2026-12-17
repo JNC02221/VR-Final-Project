@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cw8prtbtiq40s"]
 
-[ext_resource type="Script" uid="uid://dyjchk3fnudvf" path="res://grab.gd" id="1_t4mc3"]
+[ext_resource type="Script" uid="uid://dyjchk3fnudvf" path="res://scripts/grab.gd" id="1_t4mc3"]
 [ext_resource type="PackedScene" uid="uid://ohdsx7ii6uf6" path="res://assets/basketball-model.glb" id="1_ypqxg"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_13jfb"]
